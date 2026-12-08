@@ -1,7 +1,7 @@
 """Non-destructive powder XRD format converter.
 
 Reads  : .hdf5 / .h5 (Anton Paar), .xrdml (PANalytical), .xy / .xye, .dat, .asc
-         (PANalytical 2-column or Rigaku *TYPE_RAW) and .raw (Bruker RAW1.01).
+         (PANalytical 2-column or Rigaku *TYPE_RAW) and .raw (Bruker RAW1.01, Rigaku binary 'FI').
 Writes : .xrdml, .asc, .xy, .dat, .raw (Bruker RAW1.01)  (+ optional anode wavelength re-mapping via Bragg's law).
 
 All read operations open source files strictly in read-only mode.  Write operations
@@ -854,6 +854,67 @@ def _cstr(buf: bytes, offset: int, length: int) -> str:
     return buf[offset : offset + length].split(b"\0", 1)[0].decode("latin-1").strip()
 
 
+def read_rigaku_raw_file(filepath: str | Path, default_anode: str = "Cu") -> list[ScanData]:
+    """Read a Rigaku binary .raw file (SmartLab / Ultima, 'FI' signature), read-only.
+
+    Layout validated against a SmartLab XE file and its RAS text export (little-endian):
+    1212/1220/1228 float64 Ka1/Ka2/Kb, 1240 char[8] target, 2962/2966/2970/2974 float32
+    start/stop/step 2Theta and scan speed (deg/min), 3154 uint32 point count, then
+    float32[count] counts per step.  Intensities are returned exactly as stored (counts per
+    step); Rigaku's text export shows cps = counts / counting_time (step / speed * 60 s).
+    """
+    path = Path(filepath)
+    if not path.is_file():
+        raise FileNotFoundError(f"RAW file not found: {path}")
+    buf = path.read_bytes()
+    if not buf.startswith(b"FI\0\0") or len(buf) < 3158:
+        raise ValueError(f"{path.name} is not a Rigaku binary .raw file")
+    # float32 fields: round to 6 decimals so 0.01 is not carried as 0.0099999998
+    start, stop, step, speed = (round(v, 6) for v in struct.unpack_from("<4f", buf, 2962))
+    count = struct.unpack_from("<I", buf, 3154)[0]
+    expected = round((stop - start) / step) + 1 if step > 0 else -1
+    if count < 2 or count != expected or 3158 + 4 * count != len(buf):
+        raise ValueError(f"{path.name}: unexpected Rigaku .raw layout (send a sample file to validate it)")
+    ka1, ka2, kb = (round(v, 6) for v in struct.unpack_from("<3d", buf, 1212))
+    target = _cstr(buf, 1240, 8)
+    file_wl = ka1 if 0.3 < ka1 < 3.0 else None
+    anode = (
+        (_normalize_anode(target) if target else None)
+        or _infer_anode_from_wavelength(file_wl)
+        or _normalize_anode(default_anode)
+    )
+    time_step = step / speed * 60.0 if speed > 0 else 0.0
+    y = np.frombuffer(buf, dtype="<f4", count=count, offset=3158).astype(np.float64)
+    meta: dict[str, Any] = {
+        "SourceFormat": "Rigaku RAW (binary)",
+        "StartAngle_2Theta": float(start),
+        "StepSize_2Theta": float(step),
+        "ScanSpeed_deg_per_min": float(speed),
+        "TimePerStep": time_step,
+        "IntensityUnit": "counts",
+    }
+    if 0.3 < ka2 < 3.0:
+        meta["Ka2"] = ka2
+    if 0.3 < kb < 3.0:
+        meta["Kb"] = kb
+    operator = _cstr(buf, 84, 64)
+    if operator:
+        meta["Operator"] = operator
+    return [
+        ScanData(
+            name=path.stem,
+            source_path=str(path),
+            source_format="raw",
+            two_theta=_grid(float(start), float(step), count),
+            intensity=y,
+            anode=anode,
+            wavelength_ka1=file_wl,
+            counting_time=time_step if time_step > 0 else 1.0,
+            metadata=meta,
+        )
+    ]
+
+
 def read_bruker_raw_file(filepath: str | Path, default_anode: str = "Cu") -> list[ScanData]:
     """Read a Bruker DIFFRAC .raw file, version 3 ('RAW1.01'), read-only.  One ScanData per range.
 
@@ -958,6 +1019,10 @@ def read_scan_file(
     if ext == ".asc":
         return read_asc_file(path, default_anode=default_anode)
     if ext == ".raw":
+        with open(path, "rb") as fh:
+            magic = fh.read(4)
+        if magic == b"FI\0\0":
+            return read_rigaku_raw_file(path, default_anode=default_anode)
         return read_bruker_raw_file(path, default_anode=default_anode)
     if ext in (".xy", ".xye", ".txt", ".dat"):
         return read_xy_file(path, default_anode=default_anode, source_format=ext.lstrip(".").replace("xye", "xy").replace("txt", "xy"))

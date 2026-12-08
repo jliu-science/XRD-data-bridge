@@ -1,4 +1,4 @@
-"""Tests for the Bruker .raw (RAW1.01) reader and writer."""
+"""Tests for the .raw readers (Bruker RAW1.01, Rigaku binary) and the Bruker writer."""
 
 from __future__ import annotations
 
@@ -40,6 +40,17 @@ def _make_raw(ranges: list[tuple[float, float, np.ndarray]]) -> bytes:
     return out
 
 
+def _make_rigaku_raw(start: float, stop: float, step: float, speed: float, y: np.ndarray) -> bytes:
+    head = bytearray(3158)
+    head[0:4] = b"FI\0\0"
+    head[84:97] = b"Administrator"
+    struct.pack_into("<3d", head, 1212, 1.540593, 1.544414, 1.392246)
+    head[1240:1242] = b"Cu"
+    struct.pack_into("<4f", head, 2962, start, stop, step, speed)
+    struct.pack_into("<I", head, 3154, y.size)
+    return bytes(head) + y.astype("<f4").tobytes()
+
+
 class TestBinaryReaders(unittest.TestCase):
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
@@ -47,6 +58,24 @@ class TestBinaryReaders(unittest.TestCase):
 
     def tearDown(self) -> None:
         self._tmp.cleanup()
+
+    def test_rigaku_binary_raw_read_exactly(self) -> None:
+        y = np.array([7104, 7017, 7085, 0, 16777216], dtype=np.float64)
+        p = self.tmp / "r.raw"
+        p.write_bytes(_make_rigaku_raw(2.0, 2.04, 0.01, 20.0, y))
+        scan = read_scan_file(p)[0]
+        np.testing.assert_array_equal(scan.intensity, y)
+        self.assertEqual(list(scan.two_theta), [2.0, 2.01, 2.02, 2.03, 2.04])
+        self.assertEqual((scan.anode, scan.wavelength_ka1, scan.counting_time), ("Cu", 1.540593, 0.03))
+        self.assertEqual(scan.metadata["SourceFormat"], "Rigaku RAW (binary)")
+        out = write_bruker_raw_file(scan, self.tmp / "out" / "r.raw")
+        np.testing.assert_array_equal(read_scan_file(out)[0].intensity, y)
+
+    def test_rigaku_binary_raw_bad_layout_refused(self) -> None:
+        p = self.tmp / "r.raw"
+        p.write_bytes(_make_rigaku_raw(2.0, 2.04, 0.01, 20.0, np.ones(5))[:-4])
+        with self.assertRaises(ValueError):
+            read_scan_file(p)
 
     def test_raw_ranges_read_exactly(self) -> None:
         y1 = np.array([97, 84, 75, 0, 16777216, 1.25], dtype=np.float64)
@@ -219,6 +248,18 @@ class TestVendorSamples(unittest.TestCase):
         x, y, r = self._pair("AP1.raw", "AP1.xy")
         np.testing.assert_array_equal(np.round(x, 5), r[:, 0])
         np.testing.assert_array_equal(y, r[:, 1])
+
+    def test_rigaku_raw_matches_vendor_ras_export(self) -> None:
+        src, ref = BRIDGE_ROOT.parent / "211.raw", BRIDGE_ROOT.parent / "211.txt"
+        if not src.is_file() or not ref.is_file():
+            self.skipTest("211.raw / 211.txt not present")
+        scan = read_scan_file(src)[0]
+        with open(ref, encoding="latin-1") as fh:
+            r = np.array([[float(v) for v in ln.split()[:2]] for ln in fh if ln[:1].isdigit()])
+        self.assertEqual(scan.two_theta.size, r.shape[0])
+        np.testing.assert_array_equal(np.round(scan.two_theta, 4), r[:, 0])
+        # the RAS export is cps rounded to 4 decimals; the binary file stores counts per step
+        np.testing.assert_allclose(scan.intensity / scan.counting_time, r[:, 1], rtol=0, atol=1e-4)
 
     def test_bruker_raw_rewrite_keeps_identical_data_block(self) -> None:
         src = SAMPLES / "AP1.raw"

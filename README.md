@@ -8,7 +8,7 @@
 
 ## What it does
 
-- **Reads**: `.hdf5` / `.h5` (e.g. Anton Paar XRDynamic), `.xrdml`, Bruker `.raw` (RAW1.01), `.xy` / `.xye`, `.asc` (PANalytical 2-column and Rigaku), `.dat`
+- **Reads**: `.hdf5` / `.h5` (e.g. Anton Paar XRDynamic), `.xrdml`, `.raw` (Bruker RAW1.01 and Rigaku SmartLab binary), `.xy` / `.xye`, `.asc` (PANalytical 2-column and Rigaku), `.dat`
 - **Writes**: `.xrdml`, `.asc`, `.xy`, `.dat` — choose any combination
 - **Wavelength re-mapping**: Cu ↔ Co ↔ Mo ↔ Cr ↔ Fe ↔ Ag via Bragg's law (d-spacing preserved, intensities unchanged)
 - **Folder watching** (desktop): new scans are converted automatically, user sub-folders are mirrored
@@ -61,4 +61,4 @@ python ../tools/make_release.py 1.0.0        # Windows zip (needs ./python porta
 [MIT](LICENSE) © 2026 Jie.
 Bundled third-party components keep their own licenses (Python: PSF; NumPy and h5py: BSD-3-Clause); their license files are included in the release zip.
 
-Anton Paar, XRDynamic, Malvern Panalytical, HighScore, Bruker and ICDD are trademarks of their respective owners. This project is independent and not affiliated with or endorsed by them.
+Anton Paar, XRDynamic, Malvern Panalytical, HighScore, Bruker, Rigaku and ICDD are trademarks of their respective owners. This project is independent and not affiliated with or endorsed by them.
