@@ -264,11 +264,9 @@ window.browserBridge = (() => {
   function configure() {
     const source = document.getElementById("inputDir");
     source.readOnly = true;
-    const files = document.createElement("button");
-    files.type = "button";
-    files.textContent = "Choose files";
-    files.onclick = () => browseFolder("input_files");
-    source.parentElement.append(files);
+    source.placeholder = "No folder selected";
+    const files = document.getElementById("pickFilesLink");
+    if (files) files.hidden = false;
     const dest = document.getElementById("customOutputDir");
     dest.readOnly = true;
     dest.placeholder = fsAccess ? "Choose an output folder..." : notSelected;
@@ -278,9 +276,11 @@ window.browserBridge = (() => {
       control.disabled = true;
       control.title = "Available in the desktop app";
     });
+    const watchState = document.getElementById("runWatchState");
+    if (watchState) watchState.closest(".run-row").hidden = true;  // live watch needs the desktop app
     document.querySelector(".run-note").textContent = fsAccess
-      ? "Files stay on this device; nothing is uploaded. Results are saved straight into the folder you choose. Live watch is available in the desktop app."
-      : "Files stay on this device; nothing is uploaded to a server. This browser cannot open or save folders directly, so results download as a ZIP. Use Chrome or Edge to save into folders.";
+      ? "Local processing only — files never leave this device. Results are saved straight into the folder you choose."
+      : "Local processing only — files never leave this device. This browser cannot save into folders, so results download as a ZIP; use Chrome or Edge to save into folders.";
   }
 
   return { configure, request };

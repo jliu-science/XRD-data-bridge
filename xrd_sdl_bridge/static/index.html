@@ -9,598 +9,344 @@
   <meta http-equiv="Expires" content="0" />
   <meta name="bridge-token" content="__BRIDGE_TOKEN__" />
   <title>XRD Data Bridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Loaded without blocking: if Google Fonts is slow or unreachable the page still runs on system fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" media="print" onload="this.media='all'" />
   <style>
-    /* =================================================================
-       XRD Data Bridge — "Atelier" design
-       Ivory paper, ink black, deep sapphire, champagne gold.
-       Typeface: DengXian (等线) throughout.
-       ================================================================= */
+    /* look=11 · cold plaster white × matte carbon black */
     :root {
-      --font: "DengXian", "等线", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
-      --font-light: "DengXian Light", "等线 Light", "DengXian", "等线", "Microsoft YaHei UI Light", sans-serif;
-
-      --paper: #edf1f6;
-      --paper-2: #e3e9f1;
-      --card: #ffffff;
-      --line: #d3dbe7;
-      --line-soft: #e5eaf1;
-      --line-strong: #b6c1d2;
-
-      --ink: #0a1428;
-      --ink-2: #1f2c48;
-      --muted: #4c5873;
-      --faint: #929bb0;
-
-      --sapphire: #2456e8;
-      --sapphire-2: #1a40b8;
-      --sapphire-soft: #e6edff;
-      --gold: #f59f00;
-      --gold-ink: #c25e00;
-      --gold-soft: #fff6e0;
-
-      --ok: #0b9b6d;
-      --ok-soft: #edf6f1;
-      --warn: #a86b12;
-      --warn-soft: #fbf3e4;
-      --err: #b4382f;
-
-      --shadow-1: 0 1px 2px rgba(22, 24, 29, 0.04);
-      --shadow-2: 0 1px 2px rgba(22, 24, 29, 0.03), 0 12px 32px -12px rgba(22, 24, 29, 0.10);
-      --shadow-float: 0 32px 64px -16px rgba(22, 24, 29, 0.25);
-      --r: 4px;
-      --r-lg: 6px;
+      --paper: #f8f8f6; --sheet: #fff; --paper-2: #efeee9;
+      --line: #e2e1dc; --line-strong: #c8c6be;
+      --ink: #141518; --ink-2: #44474e; --muted: #76787e; --faint: #a3a5aa;
+      --jade: #1f5e56; --jade-2: #17483f; --jade-soft: #e6efed;
+      --accent: #9e3e2a; --accent-soft: #f6e9e5;
+      --prussian: #2c4a6e;
+      --amber: #8f6210; --amber-soft: #f7efdc; --amber-line: #e3cf9e;
+      --carbon: #131519;
+      --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+      --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+      --r: 4px; --r-box: 6px;
+      --wrap: 1360px;
     }
-
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font);
-      font-size: 14.5px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    button, input, select { font-family: var(--font); }
-    .tabular { font-variant-numeric: tabular-nums; }
-    .mono { font-family: var(--font); font-size: 13px; font-variant-numeric: tabular-nums; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    .mono, .tabular { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    button, input, select { font: inherit; color: inherit; }
+    [hidden] { display: none !important; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+    .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; }
 
-    /* ---------------- Header ---------------- */
-    .topnav {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: saturate(1.4) blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-    .topnav-inner {
-      max-width: 1440px; margin: 0 auto; height: 66px; padding: 0 40px;
-      display: flex; align-items: center; gap: 36px;
-    }
-    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); }
-    .brand-mark { width: 34px; height: 34px; border: 1px solid var(--ink); display: grid; place-items: center; border-radius: 50%; }
-    .brand-name { font-size: 17px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.1; }
-    .brand-name small { display: block; font-size: 10.5px; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
-
-    .navlinks { display: flex; gap: 28px; height: 100%; }
-    .navlinks a {
-      display: flex; align-items: center; height: 100%;
-      font-size: 14px; color: var(--ink-2); text-decoration: none; letter-spacing: 0.02em;
-      border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.15s, border-color 0.15s;
-    }
+    /* ---------- Top bar ---------- */
+    .topnav { position: sticky; top: 0; z-index: 50; background: var(--sheet); border-bottom: 1px solid var(--line); }
+    .topnav-inner { height: 54px; display: flex; align-items: center; gap: 32px; }
+    .brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); white-space: nowrap; }
+    .brand-name { font-family: var(--serif); font-size: 21px; font-weight: 500; letter-spacing: -0.005em; }
+    .brand-tag { font-size: 10.5px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    .navlinks { display: flex; gap: 26px; flex: 0 0 auto; align-self: stretch; }
+    .navlinks a { display: flex; align-items: center; white-space: nowrap; text-decoration: none; color: var(--muted); font-size: 13.5px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
     .navlinks a:hover { color: var(--ink); }
-    .navlinks a.active { color: var(--sapphire); font-weight: 700; border-bottom: 3px solid var(--sapphire); }
+    .navlinks a.active { color: var(--ink); border-bottom-color: var(--ink); }
+    .navlinks a.nav-disabled { color: var(--faint); cursor: not-allowed; }
+    .nav-actions { display: flex; gap: 8px; margin-left: auto; flex-shrink: 0; }
+    .nav-actions .btn { height: 30px; padding: 0 12px; font-size: 12.5px; }
 
-    .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-
-    /* ---------------- Buttons ---------------- */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
-      font-size: 13.5px; font-weight: 400; letter-spacing: 0.02em;
-      padding: 8px 16px; border-radius: var(--r);
-      border: 1px solid var(--line-strong); background: var(--card); color: var(--ink);
-      cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-    .btn:hover { border-color: var(--ink); }
-    .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-    .btn.dark { background: var(--sapphire); border-color: var(--sapphire); color: #fff; box-shadow: 0 6px 16px -6px rgba(29, 78, 216, 0.55); }
-    .btn.dark:hover { background: var(--sapphire-2); border-color: var(--sapphire-2); }
-    .btn.dark .sub { color: #ffd8a8; font-size: 12px; }
-    .btn.text { border-color: transparent; background: transparent; color: var(--ink-2); padding: 8px 10px; }
-    .btn.text:hover { color: var(--ink); background: var(--paper-2); }
-    .btn.sm { font-size: 12.5px; padding: 5px 11px; }
-    .btn.link { border: 0; background: none; padding: 2px 0; color: var(--sapphire); font-size: 13px; font-weight: 700; }
+    /* ---------- Buttons ---------- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 14px; background: var(--sheet); border: 1px solid var(--line-strong); border-radius: var(--r); font-size: 13px; font-weight: 500; color: var(--ink); cursor: pointer; white-space: nowrap; }
+    .btn:hover { border-color: var(--ink-2); }
+    .btn:focus-visible, .linkbtn:focus-visible, .run-btn:focus-visible, .chip input:focus-visible + span { outline: 2px solid var(--prussian); outline-offset: 2px; }
+    .btn.primary, .btn.dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn.primary:hover, .btn.dark:hover { background: #2a2c31; }
+    .btn.jade { background: var(--jade); border-color: var(--jade); color: #fff; }
+    .btn.jade:hover { background: var(--jade-2); }
+    .btn.sm { height: 28px; padding: 0 10px; font-size: 12.5px; }
+    .btn.text { border-color: transparent; background: none; color: var(--ink-2); }
+    .btn.text:hover { color: var(--ink); }
+    .btn.link { height: auto; padding: 2px 0; border: 0; background: none; color: var(--ink-2); font-weight: 500; font-size: 12.5px; }
     .btn.link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-    .btn.link.gold { color: var(--gold-ink); }
     .btn.link.muted { color: var(--muted); }
+    .btn.link.gold { color: var(--prussian); }
+    .btn.link:disabled { color: var(--faint); text-decoration: none; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .linkbtn { background: none; border: 0; padding: 0; color: var(--prussian); font-size: 12.5px; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(44,74,110,.35); text-underline-offset: 3px; }
+    .linkbtn:hover { text-decoration-color: var(--prussian); }
 
-    .watch {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-strong);
-      background: var(--card); color: var(--ink-2); font-size: 13px; cursor: pointer;
-      transition: border-color 0.15s, background 0.15s, color 0.15s;
-    }
-    .watch:hover { border-color: var(--ink); color: var(--ink); }
-    .watch .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
-    .watch.on { border-color: rgba(46, 125, 91, 0.45); background: var(--ok-soft); color: var(--ok); }
-    .watch.on .dot { background: var(--ok); }
-    .dot-pulse { animation: pulse 2s infinite; }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(46, 125, 91, 0.45); }
-      70% { box-shadow: 0 0 0 7px rgba(46, 125, 91, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(46, 125, 91, 0); }
-    }
-
-    /* ---------------- Page ---------------- */
-    .page { max-width: 1440px; margin: 0 auto; padding: 0 40px 64px; }
-
-    .hero {
-      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end;
-      padding: 52px 0 36px; border-bottom: 1px solid var(--line);
-    }
-    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-ink); }
-    .hero h1 { margin: 14px 0 10px; font-family: var(--font); font-weight: 400; font-size: 30px; line-height: 1.12; letter-spacing: -0.01em; color: var(--ink); }
-    .hero h1 b { font-family: var(--font); font-weight: 700; color: var(--sapphire); }
-    .hero p { margin: 0; max-width: 620px; color: var(--ink-2); font-size: 15px; }
-
-    .stats { display: flex; }
-    .stat { padding: 0 30px; border-left: 1px solid var(--line); min-width: 140px; }
+    /* ---------- Telemetry: matte carbon instrument strip ---------- */
+    .strip { background: #16181d; color: #ebe8e0; border-bottom: 1px solid #252830; }
+    .strip-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; align-items: center; padding-top: 10px; padding-bottom: 10px; }
+    .stat { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 3px 20px; border-left: 1px solid #2c2f37; }
     .stat:first-child { border-left: 0; padding-left: 0; }
-    .stat .k { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
-    .stat .v { font-family: var(--font); font-weight: 700; font-size: 42px; line-height: 1.1; margin-top: 8px; color: var(--ink); }
-    .stat .v small { font-family: var(--font); font-size: 14px; color: var(--gold-ink); margin-left: 6px; letter-spacing: 0.02em; }
-    .stat .meter { margin-top: 10px; height: 2px; background: var(--line); position: relative; }
-    .stat .meter span { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--gold); transition: width 0.6s ease; }
+    .stat .k { font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #8b909a; white-space: nowrap; }
+    .stat .v { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 500; color: #f6f4ee; text-align: right; white-space: nowrap; }
+    .stat .v small { margin-left: 8px; font-size: 11.5px; color: #8b909a; font-weight: 400; }
+    .stat .meter { position: absolute; left: 20px; right: 20px; bottom: -10px; height: 2px; }
+    .stat .meter span { display: block; height: 100%; width: 0; background: #6cb8a6; transition: width .3s; }
+    .pipeline { display: flex; align-items: center; padding-left: 22px; border-left: 1px solid #2c2f37; }
+    .stage { display: inline-flex; align-items: center; gap: 7px; height: 24px; padding: 0 9px; border: 1px solid #2c2f37; border-radius: 3px; background: #1b1e24;
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #6f747e; white-space: nowrap; }
+    .stage b { font-weight: 500; color: #555a64; }
+    .stage i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid #4a4e57; background: transparent; flex: none; }
+    .stage.active { color: #c9c7bf; }
+    .stage.active i { border-color: #6cb8a6; }
+    .stage.done { color: #ebe8e0; border-color: rgba(108, 184, 166, 0.35); }
+    .stage.done b { color: #6cb8a6; }
+    .stage.done i { border-color: #6cb8a6; background: #6cb8a6; box-shadow: 0 0 6px rgba(108, 184, 166, 0.85); }
+    .stage.gold { color: #ebe8e0; border-color: rgba(229, 181, 103, 0.4); }
+    .stage.gold b { color: #e5b567; }
+    .stage.gold i { border-color: #e5b567; background: #e5b567; box-shadow: 0 0 6px rgba(229, 181, 103, 0.85); }
+    .wire { position: relative; width: 22px; height: 1px; background: #3a3d45; margin: 0 7px 0 5px; flex: none; }
+    .wire::after { content: ""; position: absolute; right: -4px; top: -3px; border: 3.5px solid transparent; border-left: 4px solid #3a3d45; }
+    .wire.done { background: #6cb8a6; }
+    .wire.done::after { border-left-color: #6cb8a6; }
 
-    @media (max-width: 1180px) {
-      .hero { grid-template-columns: 1fr; }
-      .stats { flex-wrap: wrap; row-gap: 20px; }
-    }
+    /* ---------- Page & sections ---------- */
+    .page { padding-top: 28px; padding-bottom: 56px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 36px 0 12px; scroll-margin-top: 70px; min-height: 30px; }
+    .section-head:first-child { margin-top: 0; }
+    .section-head h2 { margin: 0; font-family: var(--sans); font-size: 16.5px; font-weight: 600; letter-spacing: -0.005em; white-space: nowrap; }
+    .section-head .aside { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; font-size: 12.5px; color: var(--muted); }
+    .card { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r-box); }
+    .section-disabled { opacity: 0.5; }
 
-    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 44px 0 16px; flex-wrap: wrap; }
-    .section-head h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.01em; display: flex; align-items: baseline; gap: 14px; }
-    .section-head h2 .idx { font-family: var(--font-light); font-weight: 300; font-size: 13px; letter-spacing: 0.2em; color: var(--gold-ink); }
-    .section-head .aside { color: var(--muted); font-size: 13px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-2); min-width: 0; }
-
-    /* ---------------- Pattern card ---------------- */
-    .pattern { display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
-    @media (max-width: 1100px) { .pattern { grid-template-columns: 1fr; } }
-    .pattern-main { padding: 26px 30px 22px; min-width: 0; }
-    .pattern-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
-    .pattern-head h3 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: 0; word-break: break-word; }
-    .meta-line { font-size: 13px; color: var(--muted); margin-top: 4px; letter-spacing: 0.02em; }
-    .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; letter-spacing: 0.04em; padding: 3px 10px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink-2); background: var(--card); white-space: nowrap; }
-    #xrdCanvas { width: 100%; height: 300px; display: block; cursor: crosshair; }
-    .readout { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--line-soft); margin-top: 6px; padding-top: 12px; font-size: 13px; color: var(--muted); }
-    .readout-live { color: var(--sapphire); font-variant-numeric: tabular-nums; }
-    .legend { display: inline-flex; gap: 18px; align-items: center; }
-    .legend i { display: inline-block; vertical-align: middle; margin-right: 7px; }
-    .legend i.ln { width: 18px; height: 1.5px; background: var(--sapphire); }
-    .legend i.pk { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
-
-    .qc { border-left: 1px solid var(--line); background: linear-gradient(180deg, #fcfbf8, #faf9f5); padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 18px; border-radius: 0 var(--r-lg) var(--r-lg) 0; }
-    @media (max-width: 1100px) { .qc { border-left: 0; border-top: 1px solid var(--line); border-radius: 0 0 var(--r-lg) var(--r-lg); } }
-    .qc-k { font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
-    .qc-verdict { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 16px; font-weight: 700; }
-    .qc-verdict .badge { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; color: #fff; background: var(--ok); }
-    .qc-verdict.warn .badge { background: var(--warn); }
-    .qc-rec { font-size: 13px; color: var(--ink-2); margin-top: 6px; line-height: 1.6; }
-    .qc-metrics { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .qc-metrics > div { padding: 12px 0; }
-    .qc-metrics > div + div { border-left: 1px solid var(--line); padding-left: 16px; }
-    .qc-metrics .v { font-family: var(--font); font-weight: 700; font-size: 24px; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .peak-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; margin-top: 8px; }
-    .peak-table td { padding: 6px 0; border-bottom: 1px solid var(--line-soft); }
-    .peak-table td:first-child { color: var(--gold-ink); width: 22px; font-size: 11px; }
-    .peak-table td.r { text-align: right; color: var(--ink-2); }
-    .qc-empty { color: var(--muted); font-size: 13px; }
-
-    /* ---------------- Workspace: library + routing ---------------- */
-    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; }
-    @media (max-width: 1180px) { .workspace { grid-template-columns: 1fr; } }
-
-    .lib-tools { display: flex; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--line); flex-wrap: wrap; align-items: center; }
-    .field-input, .select, .modal-input {
-      font-size: 13.5px; color: var(--ink); background: var(--card);
-      border: 1px solid var(--line-strong); border-radius: var(--r);
-      padding: 8px 12px; outline: none; transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .select { cursor: pointer; }
-    .field-input:hover, .select:hover, .modal-input:hover { border-color: var(--faint); }
-    .field-input:focus, .select:focus, .modal-input:focus { border-color: var(--sapphire); box-shadow: 0 0 0 3px rgba(31, 59, 99, 0.10); }
-    .field-input::placeholder, .modal-input::placeholder { color: var(--faint); }
+    /* ---------- Inputs ---------- */
+    .field-input, .select, .modal-input { height: 34px; padding: 0 10px; background: var(--sheet); border: 1px solid var(--line-strong); border-radius: var(--r); font-size: 13px; outline: none; }
+    .field-input:focus, .select:focus, .modal-input:focus, .path input:focus { border-color: var(--prussian); box-shadow: 0 0 0 3px rgba(44,74,110,.12); }
+    .field-input::placeholder, .modal-input::placeholder, .path input::placeholder { color: var(--faint); }
+    .select { padding-right: 28px; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2376787e' stroke-width='1.3'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; cursor: pointer; }
     .modal-input { width: 100%; }
+    input:disabled, select:disabled { opacity: .5; cursor: not-allowed; }
 
-    .lib-head, .lib-row {
-      display: grid;
-      grid-template-columns: 54px minmax(0, 1fr) 76px 136px 124px 200px;
-      gap: 16px; align-items: center; padding: 0 20px;
-    }
-    .lib-head { height: 40px; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid var(--line); background: #f7f9fc; }
-    .lib-head .r, .lib-row .r { text-align: right; justify-content: flex-end; }
-    .scan-list { max-height: 520px; min-height: 120px; overflow-y: auto; }
-    .lib-row { min-height: 66px; border-bottom: 1px solid var(--line-soft); cursor: pointer; position: relative; transition: background 0.12s; }
-    .lib-row:hover { background: #fbfaf7; }
-    .lib-row.active { background: var(--sapphire-soft); }
-    .lib-row.active::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--sapphire); }
-    .ftype { font-size: 10.5px; letter-spacing: 0.1em; font-weight: 700; color: #fff; background: var(--sapphire); border: 1px solid var(--sapphire); border-radius: 3px; padding: 2px 0; text-align: center; width: 44px; }
-    .ftype.h5 { color: #fff; background: var(--gold); border-color: var(--gold); }
-    .fname { font-weight: 700; font-size: 14px; color: var(--ink); word-break: break-all; line-height: 1.35; }
-    .fsub { font-size: 12px; color: var(--muted); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .cell { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-    .status { display: flex; gap: 12px; font-size: 12px; letter-spacing: 0.04em; }
-    .status span { display: inline-flex; align-items: center; gap: 5px; color: var(--faint); }
-    .status span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--faint); }
-    .status span.ok { color: var(--ok); }
-    .status span.ok::before { background: var(--ok); border-color: var(--ok); }
-    .row-actions { display: flex; gap: 14px; justify-content: flex-end; flex-wrap: nowrap; white-space: nowrap; }
-    .lib-row { padding-top: 12px; padding-bottom: 12px; }
-    .empty-state { padding: 54px 24px; text-align: center; color: var(--muted); font-size: 13.5px; line-height: 1.8; }
-
-    @media (max-width: 1200px) {
-      .lib-head, .lib-row { grid-template-columns: 54px minmax(0, 1fr) 124px 200px; }
-      .lib-head .c-size, .lib-row .c-size, .lib-head .c-date, .lib-row .c-date { display: none; }
-    }
-
-    /* Routing panel */
-    .panel { padding: 24px 24px 22px; display: flex; flex-direction: column; gap: 18px; }
-    .panel h3 { margin: 0; font-size: 16px; font-weight: 700; }
-    .panel .lead { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
-    .path-field { display: flex; flex-direction: column; gap: 7px; transition: opacity 0.2s; }
-    .label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
-    .label em { font-style: normal; letter-spacing: 0.04em; text-transform: none; color: var(--gold-ink); margin-left: 6px; }
-    .input-group { display: flex; align-items: center; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--card); transition: border-color 0.15s, box-shadow 0.15s; }
-    .input-group:focus-within { border-color: var(--sapphire); box-shadow: 0 0 0 3px rgba(31, 59, 99, 0.10); }
-    .input-group input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 13px; color: var(--ink); padding: 9px 12px; }
-    .input-group input:disabled { color: var(--faint); }
-    .input-group button { border: 0; border-left: 1px solid var(--line); background: #fbfaf7; color: var(--ink-2); font-size: 12.5px; padding: 0 14px; align-self: stretch; cursor: pointer; border-radius: 0 var(--r) var(--r) 0; }
-    .input-group button:hover { background: var(--paper-2); color: var(--ink); }
-    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .two .select { width: 100%; }
-    .rule { height: 1px; background: var(--line); margin: 2px 0; }
-
-    .switch { display: inline-flex; align-items: center; gap: 11px; cursor: pointer; font-size: 13.5px; color: var(--ink-2); user-select: none; }
-    .switch input { position: absolute; opacity: 0; width: 0; height: 0; }
-    .switch-track { width: 34px; height: 20px; border-radius: 999px; background: var(--line-strong); position: relative; transition: background 0.18s; flex-shrink: 0; }
-    .switch-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transition: transform 0.18s; }
-    .switch input:checked + .switch-track { background: var(--sapphire); }
-    .switch input:checked + .switch-track::after { transform: translateX(14px); }
-    .switch input:focus-visible + .switch-track { outline: 2px solid var(--gold); outline-offset: 2px; }
-    .panel-actions { display: flex; gap: 10px; }
-    .panel-actions .btn { flex: 1; }
-
-    .note { font-size: 12.5px; color: var(--muted); line-height: 1.7; padding: 14px 16px; background: var(--gold-soft); border-left: 2px solid var(--gold); border-radius: 0 var(--r) var(--r) 0; }
-
-    /* ---------------- Results ---------------- */
-    .section-disabled { opacity: 0.45; filter: grayscale(1); }
-    .navlinks a.nav-disabled { opacity: 0.4; cursor: not-allowed; }
-    section.section-disabled, section.section-disabled * { pointer-events: none; user-select: none; }
-    .tabs-head { display: flex; gap: 32px; padding: 0 28px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-    .tab-btn { border: 0; background: none; cursor: pointer; padding: 18px 0 15px; font-size: 14.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.15s, border-color 0.15s; }
-    .tab-btn:hover { color: var(--ink); }
-    .tab-btn.active { color: var(--sapphire); border-bottom: 3px solid var(--sapphire); }
-    .tab-count { font-weight: 400; color: var(--muted); margin-left: 4px; font-size: 12.5px; }
-    .tab-pane { display: none; padding: 20px 28px 26px; }
-    .tab-pane.active { display: block; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
-    th { font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); border-bottom: 1px solid var(--line); }
-    tbody tr:hover td { background: #fbfaf7; }
-    .score { display: inline-block; min-width: 46px; text-align: center; padding: 2px 10px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); font-size: 12.5px; font-variant-numeric: tabular-nums; }
-
-    .log-box { max-height: 260px; overflow-y: auto; font-size: 13px; }
-    .log-row { display: grid; grid-template-columns: 90px 90px minmax(0, 1fr); gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); align-items: baseline; }
-    .log-row:last-child { border-bottom: 0; }
-
-    pre { margin: 0; background: #fbfaf7; border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; overflow: auto; max-height: 360px; font-family: Consolas, "DengXian", monospace; font-size: 12.5px; color: #2b3140; white-space: pre-wrap; line-height: 1.7; }
-
-    /* ---------------- Dialogs ---------------- */
-    dialog { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-lg); max-width: 760px; width: 92vw; padding: 0; box-shadow: var(--shadow-float); }
-    dialog::backdrop { background: rgba(22, 24, 29, 0.32); backdrop-filter: blur(4px); }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 22px 28px 16px; border-bottom: 1px solid var(--line); }
-    .modal-head h3 { margin: 0; font-size: 18px; font-weight: 700; }
-    .modal-body { padding: 22px 28px; max-height: 75vh; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
-    .modal-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 28px; border-top: 1px solid var(--line); background: #fcfbf9; flex-wrap: wrap; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    @media (max-width: 680px) { .form-grid { grid-template-columns: 1fr; } }
-    .field { display: flex; flex-direction: column; gap: 8px; }
-    .field.full { grid-column: 1 / -1; }
-    .field > label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
-    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
-    .toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); z-index: 999; display: none; max-width: 560px; padding: 12px 22px; border-radius: 999px; font-size: 13.5px; color: #fff; background: var(--ink); box-shadow: var(--shadow-float); }
-
-    ::-webkit-scrollbar { width: 9px; height: 9px; }
-    ::-webkit-scrollbar-thumb { background: #dcd8cf; border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
-    ::-webkit-scrollbar-track { background: transparent; }
-
-    footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 12.5px; letter-spacing: 0.04em; }
-
-    @media (max-width: 900px) {
-      .topnav-inner { padding: 0 20px; gap: 18px; }
-      .navlinks { display: none; }
-      .page { padding: 0 20px 48px; }
-      .hero h1 { font-size: 34px; }
-    }
-
-    /* ---------------- Data conversion (primary section) ---------------- */
-    .convert { display: grid; grid-template-columns: minmax(0, 1fr) 320px; }
-    @media (max-width: 1100px) { .convert { grid-template-columns: 1fr; } }
-    .convert-form { padding: 30px 32px 26px; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-    .flow { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: end; gap: 8px; }
-    @media (max-width: 900px) { .flow { grid-template-columns: 1fr; } .flow-arrow { transform: rotate(90deg); justify-self: center; } }
-    .flow-arrow { display: grid; place-items: center; height: 48px; }
-    .label .step { display: block; font-size: 11px; letter-spacing: 0.2em; color: var(--gold-ink); margin-bottom: 4px; }
-    .input-group.lg input { font-size: 14px; padding: 13px 14px; }
-    .input-group.lg button { padding: 0 18px; font-size: 13px; }
-    .convert-opts { display: flex; align-items: flex-end; gap: 22px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--line-soft); }
-    .opt { display: flex; flex-direction: column; gap: 7px; }
-    .opt .select { min-width: 170px; }
-    .convert-opts .switch { padding-bottom: 9px; }
-    .opt-actions { margin-left: auto; display: flex; gap: 6px; }
-
-    .convert-run { border-left: 1px solid var(--line); background: linear-gradient(180deg, #fcfbf8, #f9f7f2); padding: 30px 28px 26px; display: flex; flex-direction: column; gap: 16px; border-radius: 0 var(--r-lg) var(--r-lg) 0; }
-    @media (max-width: 1100px) { .convert-run { border-left: 0; border-top: 1px solid var(--line); border-radius: 0 0 var(--r-lg) var(--r-lg); } }
-    .run-k { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #ffffff; }
-    .run-btn { width: 100%; padding: 15px 18px; font-size: 15.5px; letter-spacing: 0.04em; border-radius: var(--r); }
-    .run-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
-    .meter-lg { height: 4px; background: var(--line); border-radius: 999px; overflow: hidden; }
-    .meter-lg span { display: block; height: 100%; width: 0; background: var(--gold); transition: width 0.6s ease; }
-    .convert-run .watch { align-self: flex-start; }
-    .run-note { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
-
-    .section-head h2.minor { font-size: 17px; }
-    .section-head h2 .hint { font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: 0.02em; }
-
-    /* ---- contrast pass: royal-blue conversion panel ---- */
-    .convert-run { background: linear-gradient(160deg, #1e40af 0%, #1d4ed8 60%, #2563eb 100%); border-left: 0; color: #e6edff; }
-    .convert-run .run-row { color: #f4f7ff; font-weight: 700; }
-    .convert-run .meter-lg { background: rgba(255, 255, 255, 0.22); }
-    .convert-run .meter-lg span { background: #ff922b; }
-    .convert-run .rule { background: rgba(255, 255, 255, 0.18); }
-    .convert-run .run-note { color: #e8efff; }
-    .convert-run .watch { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.35); color: #ffffff; font-weight: 700; }
-    .convert-run .watch .dot { background: rgba(255, 255, 255, 0.55); }
-    .convert-run .watch.on { background: #ffffff; border-color: #ffffff; color: var(--ok); }
-    .convert-run .watch.on .dot { background: var(--ok); }
-    .card { border-color: var(--line); }
-    .section-head h2 { color: var(--ink); }
-    .section-head h2:not(.minor)::before { content: ""; display: inline-block; width: 5px; height: 20px; background: var(--gold); border-radius: 2px; margin-right: 2px; align-self: center; }
-    .stat:nth-child(2) .v { color: var(--sapphire); }
-    .stat:nth-child(3) .v { color: var(--gold-ink); }
-    .readout-live { font-weight: 700; }
-    .qc { background: #f7f9fc; }
-    .convert-form { justify-content: center; }
-
-    /* ================= v5 pass: midnight + amber palette, tighter rhythm, larger type ================= */
-    :root { --navy: #0f1f45; --navy-2: #1b2f66; }
-    body { font-size: 15.5px; }
-
-    /* Navy header */
-    .topnav { background: var(--navy); border-bottom: 0; box-shadow: 0 2px 12px rgba(10, 20, 40, 0.18); }
-    .topnav-inner { height: 62px; }
-    .brand { color: #fff; }
-    .brand-mark { border-color: rgba(255, 255, 255, 0.85); }
-    .brand-mark svg { stroke: #ffffff; }
-    .brand-name { font-size: 18px; }
-    .brand-name small { color: #9fb0d4; }
-    .navlinks a { color: #c3cde3; font-size: 15px; }
-    .navlinks a:hover { color: #fff; }
-    .navlinks a.active { color: #fff; border-bottom: 3px solid var(--gold); }
-    .nav-actions .btn.text { color: #dbe3f3; font-size: 14.5px; }
-    .nav-actions .btn.text:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
-
-    /* Tighter vertical rhythm */
-    .hero { padding: 30px 0 22px; gap: 32px; }
-    .hero h1 { font-size: 30px; margin: 10px 0 8px; }
-    @media (max-width: 900px) { .hero h1 { font-size: 26px; } }
-    .hero p { font-size: 15.5px; }
-    .section-head { margin: 26px 0 12px; }
-    .section-head h2 { font-size: 22px; }
-    .section-head h2.minor { font-size: 19px; }
-    .section-head .aside { font-size: 14px; }
-    footer { margin-top: 30px; font-size: 13.5px; }
-    .page { padding-bottom: 40px; }
-
-    /* Larger type */
-    .eyebrow { font-size: 13px; }
-    .stat { padding: 0 26px; }
-    .stat .k { font-size: 13px; }
-    .stat .v { font-size: 44px; }
-    .stat .v small { font-size: 15px; }
-    .btn { font-size: 14.5px; }
-    .btn.sm { font-size: 13.5px; }
-    .btn.link { font-size: 14.5px; }
-    .label { font-size: 13px; }
-    .label .step { font-size: 12px; }
-    .label em { font-size: 13px; }
-    .field-input, .select, .modal-input { font-size: 15px; }
-    .input-group input { font-size: 14.5px; }
-    .input-group.lg input { font-size: 15px; padding: 12px 14px; }
-    .input-group button, .input-group.lg button { font-size: 14px; }
-    .switch { font-size: 15px; }
-    .lib-head { font-size: 12.5px; height: 42px; }
-    .fname { font-size: 15.5px; }
-    .fsub { font-size: 13px; }
-    .cell { font-size: 14.5px; }
-    .status { font-size: 13.5px; }
-    .ftype { font-size: 11.5px; width: 50px; padding: 3px 0; }
-    .lib-row { min-height: 60px; padding-top: 10px; padding-bottom: 10px; }
-    .lib-head, .lib-row { grid-template-columns: 60px minmax(0, 1fr) 84px 156px 140px 230px; }
-    .tag { font-size: 13.5px; }
-    .pattern-head h3 { font-size: 19px; }
-    .legend, .readout { font-size: 14px; }
-    .qc-k { font-size: 12.5px; }
-    .qc-verdict { font-size: 17px; }
-    .qc-rec { font-size: 14px; }
-    .qc-metrics .v { font-size: 26px; }
-    .peak-table { font-size: 14.5px; }
-    .tab-btn { font-size: 16px; }
-    .tab-count { font-size: 14px; }
-    table { font-size: 15px; }
-    th { font-size: 12.5px; }
-    .log-box { font-size: 14px; }
-    .run-k { font-size: 13px; }
-    .run-row { font-size: 14.5px; }
-    .run-note { font-size: 14px; }
-    .watch { font-size: 14.5px; }
-    .note { font-size: 14px; }
-    .modal-head h3 { font-size: 20px; }
-    .field > label { font-size: 13px; }
-    pre { font-size: 13.5px; }
-    .toast { font-size: 15px; }
-
-    /* Conversion card: compact, navy run panel with amber action */
-    .convert-form { padding: 24px 28px 22px; gap: 20px; }
-    .convert-opts { padding-top: 18px; }
-    .convert-run { background: linear-gradient(165deg, var(--navy) 0%, var(--navy-2) 100%); padding: 24px 26px; gap: 14px; }
-    .convert-run .meter-lg span { background: var(--gold); }
-    .run-btn.btn.dark {
-      background: linear-gradient(180deg, #ffb52e 0%, #f59f00 100%); border-color: #f59f00; color: #fff; font-size: 17px; font-weight: 700;
-      padding: 14px 18px; box-shadow: 0 10px 24px -10px rgba(245, 159, 0, 0.8); text-shadow: 0 1px 2px rgba(15, 31, 69, 0.9);
-    }
-    .run-btn.btn.dark:hover { background: linear-gradient(180deg, #ffc24d 0%, #ffab12 100%); border-color: #ffab12; }
-    .run-btn.btn.dark .sub { color: inherit; font-size: 13px; }
-    .convert-run .watch.on { color: #075740; }
-    .convert-run .watch:disabled { color: #e8efff; cursor: default; }
-    .convert-run .watch:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    .flow-arrow svg { stroke: var(--gold); }
-
-    /* Section accent + stats */
-    .section-head h2:not(.minor)::before { background: var(--gold); width: 5px; height: 22px; }
-    .stat:nth-child(3) .v { color: var(--gold-ink); }
-    .stat .meter span { background: var(--sapphire); }
-    .hero h1 b { color: var(--sapphire); }
-
-    /* File type chips */
-    .ftype { background: var(--sapphire); border-color: var(--sapphire); color: #fff; }
-    .ftype.h5 { background: var(--navy); border-color: var(--navy); color: #ffd27a; }
-    .lib-row.active { background: #e9efff; }
-    .lib-row.active::before { background: var(--sapphire); }
-    .btn.link.gold { color: var(--gold-ink); }
-
-    /* Tabs + cards */
-    .tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); }
-    .card { box-shadow: 0 1px 2px rgba(10, 20, 40, 0.04), 0 10px 28px -14px rgba(10, 20, 40, 0.18); }
-    .qc { background: #f6f8fc; }
-    .peak-table td:first-child { color: var(--gold-ink); font-weight: 700; }
-    @media (max-width: 1200px) {
-      .lib-head, .lib-row { grid-template-columns: 60px minmax(0, 1fr) 140px 230px; }
-    }
-
-    /* ---- format + wavelength controls ---- */
-    .convert-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 22px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
-    @media (max-width: 1000px) { .convert-grid { grid-template-columns: 1fr; } }
+    /* ---------- Conversion: config + run bay ---------- */
+    .convert { display: grid; grid-template-columns: minmax(0, 1fr) 290px; overflow: hidden; }
+    .convert-form { min-width: 0; display: flex; flex-direction: column; }
+    .cgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); flex: 1; }
+    .cfield { background: var(--sheet); padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .cfield-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .cfield-head .hint { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .path { flex: 1; min-width: 0; display: flex; gap: 8px; }
+    .path input { flex: 1; min-width: 0; height: 34px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--sheet); font-family: var(--mono); font-size: 12.5px; outline: none; text-overflow: ellipsis; }
+    .path input[readonly] { background: var(--paper); }
+    .exts { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .cfield-head .exts { white-space: nowrap; word-spacing: -0.15em; }
+    .check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); cursor: pointer; user-select: none; white-space: nowrap; }
+    .check input { width: 15px; height: 15px; margin: 0; accent-color: var(--jade); }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip { position: relative; display: inline-flex; align-items: center; cursor: pointer; user-select: none; }
+    .chip { position: relative; cursor: pointer; }
     .chip input { position: absolute; opacity: 0; width: 0; height: 0; }
-    .chip span { display: inline-block; padding: 8px 15px; border: 1.5px solid var(--line-strong); border-radius: 999px; font-size: 14.5px; font-weight: 700; color: var(--ink-2); background: #fff; transition: all 0.15s; font-variant-numeric: tabular-nums; }
-    .chip:hover span { border-color: var(--sapphire); color: var(--sapphire); }
-    .chip input:checked + span { background: var(--sapphire); border-color: var(--sapphire); color: #fff; box-shadow: 0 4px 10px -4px rgba(36, 86, 232, 0.6); }
-    .chip input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
-    .chip.disabled { cursor: not-allowed; }
-    .chip.disabled span { border-style: dashed; color: var(--faint); background: transparent; }
-    .chip.disabled:hover span { border-color: var(--line-strong); color: var(--faint); }
-    .wl-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .wl-row .select { flex: 1; min-width: 160px; }
-    .wl-arrow { font-size: 20px; font-weight: 700; color: var(--gold-ink); }
-    .run-btn.btn { flex-direction: column; gap: 2px; line-height: 1.2; white-space: normal; }
-    .run-btn .sub { display: block; font-weight: 700; }
-    .stale-banner { background: #fff4e0; border: 1.5px solid #f59f00; color: #7a3d00; border-radius: 6px; padding: 12px 16px; font-size: 14.5px; font-weight: 700; line-height: 1.6; }
-    /* ================= Theme: same visual language as Crystallography Simulators / PXRD Optics =================
-       white nav, dark teal header band, headings with an orange rule, white cards on cool grey */
-    :root {
-      --paper: #eef3f5; --paper-2: #e4ecef; --card: #ffffff;
-      --line: #d5e0e4; --line-soft: #e6eef1; --line-strong: #b9cbd0;
-      --ink: #0f2730; --ink-2: #2a3d44; --muted: #4a5f66; --faint: #8aa0a6;
-      --sapphire: #075e66; --sapphire-2: #138592; --sapphire-soft: #eef6f5;
-      --gold: #d9692f; --gold-ink: #a8501c; --gold-soft: #fbeee6;
-      --navy: #0f2f3a; --navy-2: #16505a;
-      --r: 8px; --r-lg: 14px;
+    .chips { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px !important; }
+    .chip span { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 9px; border: 1px solid var(--line-strong); border-radius: 5px; background: var(--sheet); }
+    .chip span b { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--ink); }
+    .chip span small { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .chip.on span b { color: #f4f1e8; }
+    .chip.on span small { color: rgba(244, 241, 232, 0.72); }
+    .chip:hover span { border-color: var(--ink-2); }
+    .chip.on:hover span { box-shadow: 0 0 0 1px var(--sheet), 0 0 0 2px var(--jade); }
+    .chip.on span { background: var(--jade); border-color: var(--jade); color: #fff; }
+    .wl-row { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    .wl-row .select { flex: 1 1 0; min-width: 0; font-family: var(--mono); font-size: 12.5px; text-overflow: ellipsis; }
+    .wl-k, .wl-arrow { flex: none; }
+    .wl-tele { font-family: var(--mono); font-size: 11px; color: var(--ink-2); background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 5px 9px; line-height: 1.5; }
+    .wl-tele em { font-style: normal; color: var(--jade); }
+    .wl-k { font-size: 12px; color: var(--muted); }
+    .wl-arrow { color: var(--faint); font-family: var(--mono); }
+    .stale-banner { padding: 10px 22px; border-bottom: 1px solid #e3c9c1; background: var(--accent-soft); color: var(--accent); font-size: 13px; }
+
+    .convert-run { background: var(--paper-2); border-left: 1px solid var(--line); padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .run-sum { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .run-sum div { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); }
+    .run-sum b { font-family: var(--mono); font-weight: 500; color: var(--ink); text-align: right; }
+    .run-mid { display: flex; flex-direction: column; gap: 8px; }
+    .run-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 38px; padding: 0 14px; border: 1px solid var(--jade); border-radius: var(--r); background: var(--jade); color: #fff; cursor: pointer; font-size: 14px; font-weight: 600; }
+    .run-btn:hover:not(:disabled) { background: var(--jade-2); }
+    .run-btn:disabled { background: #e6e5df; border-color: var(--line-strong); color: var(--faint); cursor: not-allowed; }
+    .run-prog { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+    .run-prog .tabular { color: var(--ink-2); }
+    .run-foot { display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid var(--line-strong); font-size: 11.5px; color: var(--muted); }
+    .run-spec { display: flex; flex-direction: column; }
+    .run-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line-strong); font-size: 12.5px; color: var(--muted); }
+    .run-row:first-child { border-top: 1px solid var(--line-strong); }
+    .run-row .tabular { color: var(--ink); font-size: 12.5px; text-align: right; }
+    .meter-lg { position: relative; height: 4px; background: var(--line-strong); border-radius: 1px; overflow: hidden; }
+    .meter-lg.ticked::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--paper-2) calc(25% - 1px) 25%); }
+    .run-spec { display: grid; grid-template-columns: 72px 1fr; gap: 7px 8px; margin: 12px 0 0; font-family: var(--mono); font-size: 11px; }
+    .run-spec dt { color: var(--muted); }
+    .run-spec dd { margin: 0; color: var(--ink); line-height: 1.4; }
+    .meter-lg span { display: block; height: 100%; width: 0; background: var(--jade); transition: width .3s; }
+    .run-note { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+
+    /* ---------- Live watch (settings) ---------- */
+    .watch { display: inline-flex; align-items: center; gap: 9px; height: 34px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--sheet); font-size: 13px; cursor: pointer; }
+    .watch.on { border-color: var(--jade); color: var(--jade); background: var(--jade-soft); }
+    .watch:disabled { opacity: .45; cursor: not-allowed; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+    .watch.on .dot { background: var(--jade); }
+    .dot-pulse { animation: pulse 1.6s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: .35; } }
+
+    /* ---------- Library ---------- */
+    .demo-tag { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 11.5px; color: var(--ink-2); background: var(--sheet); }
+    .demo-tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--prussian); }
+    .lib-tools { display: flex; gap: 10px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+    .lib-head, .lib-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 90px 150px 200px 200px; gap: 16px; align-items: center; padding: 0 18px; }
+    .lib-head { height: 34px; border-bottom: 1px solid var(--ink); font-size: 11px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    .r { text-align: right; justify-self: end; }
+    .scan-list { max-height: 520px; overflow-y: auto; min-height: 150px; }
+    .lib-row { min-height: 50px; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .lib-row:last-child { border-bottom: 0; }
+    .lib-row:hover { background: #fbfbf9; }
+    .lib-row.active { background: var(--jade-soft); box-shadow: inset 2px 0 0 var(--jade); }
+    .ftype { justify-self: start; font-family: var(--mono); font-size: 11px; font-weight: 500; padding: 2px 6px; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--ink-2); }
+    .ftype.h5 { border-color: var(--prussian); color: var(--prussian); }
+    .fname { font-family: var(--mono); font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fsub { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .cell { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--ink-2); }
+    .status { display: flex; flex-wrap: wrap; gap: 4px; }
+    .status span { font-family: var(--mono); font-size: 10.5px; padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--faint); }
+    .status span.ok { border-color: var(--jade); color: var(--jade); background: var(--jade-soft); }
+    .row-actions { display: flex; justify-content: flex-end; gap: 14px; }
+    .empty-state { min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 28px 20px; text-align: center; color: var(--muted); font-size: 13.5px; }
+    .empty-actions { display: flex; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+
+    /* ---------- Pattern + QC dashboard ---------- */
+    .pattern-grid { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .plot-box { background: var(--carbon); background-image: radial-gradient(ellipse at 50% 45%, #1c1e24 0%, #131519 100%); border: 1px solid #252830; border-radius: var(--r-box); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+    .plot-cap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px 0; font-family: var(--mono); font-size: 11.5px; color: #8b909a; }
+    #plotTitle { color: #dcdad2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .legend { display: flex; gap: 14px; white-space: nowrap; }
+    .legend i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+    .legend .ln { width: 14px; height: 2px; background: #6cb8a6; }
+    .legend .pk { width: 7px; height: 7px; background: #e06a4f; transform: rotate(45deg); }
+    #xrdCanvas { display: block; width: 100%; height: 420px; cursor: crosshair; flex: none; }
+    .readout { display: flex; justify-content: space-between; gap: 12px; padding: 9px 16px; border-top: 1px solid #252830; font-family: var(--mono); font-size: 11.5px; color: #8b909a; }
+    .readout-live { color: #c9c7bf; }
+    #plotMeta { color: var(--faint); }
+
+    .qc { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .qc-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .verdict { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; padding: 4px 9px; border-radius: 3px; border: 1px solid var(--line); color: var(--faint); white-space: nowrap; }
+    .verdict.pass { background: var(--jade); border-color: var(--jade); color: #fff; }
+    .verdict.warn { background: var(--amber-soft); border-color: var(--amber-line); color: var(--amber); }
+    .qc-scan { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: -8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .qc-spec { width: 100%; border-collapse: collapse; }
+    .qc-spec th, .qc-spec td { padding: 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .qc-spec tr:first-child th, .qc-spec tr:first-child td { border-top: 1px solid var(--ink); }
+    .qc-spec th { width: 54%; font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink); padding-right: 10px; }
+    .qc-spec th small { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); margin-top: 1px; }
+    .qc-spec td.v { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 12.5px; text-align: right; }
+    .qc-spec td.v .val { display: block; color: var(--ink); white-space: nowrap; }
+    .qc-spec td.v .val.wrap { white-space: normal; line-height: 1.4; }
+    .qtag { display: inline-block; margin-top: 4px; font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.07em; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--line); color: var(--faint); }
+    .qtag.ok { border-color: var(--jade); color: var(--jade); background: var(--jade-soft); }
+    .qtag.warn { border-color: var(--amber-line); color: var(--amber); background: var(--amber-soft); }
+    .qc-rec { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+    .qc-empty { font-size: 12.5px; color: var(--faint); }
+    .qc-note { font-size: 11px; color: var(--muted); line-height: 1.5; }
+    .peak-table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 11.5px; }
+    .peak-table th { padding: 4px 0; font-size: 10px; letter-spacing: .08em; border-bottom: 1px solid var(--line-strong); text-align: right; font-weight: 500; color: var(--muted); }
+    .peak-table th:first-child, .peak-table td:first-child { text-align: left; }
+    .peak-table td { padding: 4px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); text-align: right; }
+    .peak-table td:first-child { color: var(--faint); }
+
+    /* ---------- Results (disabled) ---------- */
+    .tabs-head { display: flex; gap: 24px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+    .tab-btn { height: 42px; background: none; border: 0; border-bottom: 2px solid transparent; font-size: 13px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { color: var(--ink); border-bottom-color: var(--ink); }
+    .tab-count { font-size: 11.5px; color: var(--faint); }
+    .tab-pane { display: none; padding: 16px 20px; }
+    .tab-pane.active { display: block; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--ink); }
+    td { padding: 9px 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
+    .score { font-family: var(--mono); }
+    .log-box { display: flex; flex-direction: column; gap: 2px; max-height: 300px; overflow-y: auto; }
+    .log-row { display: grid; grid-template-columns: 76px 58px 1fr; gap: 12px; font-size: 12.5px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+
+    pre { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; overflow: auto; max-height: 380px; font-family: var(--mono); font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+
+    footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+
+    /* ---------- Dialogs ---------- */
+    dialog { background: var(--sheet); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--r-box); padding: 0; max-width: 760px; width: 92vw; box-shadow: 0 24px 60px rgba(20,21,24,.18); }
+    dialog::backdrop { background: rgba(20,21,24,.28); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+    .modal-head h3 { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 500; }
+    .modal-body { padding: 20px 24px; max-height: 72vh; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+    .modal-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 24px; border-top: 1px solid var(--line); background: var(--paper); }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field > label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+    .field .hint { font-size: 12px; color: var(--muted); }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13px; color: var(--ink-2); user-select: none; }
+    .switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .switch-track { width: 32px; height: 18px; border-radius: 999px; background: var(--line-strong); position: relative; transition: background .15s; flex: none; }
+    .switch-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 12px; height: 12px; border-radius: 50%; background: #fff; transition: transform .15s; }
+    .switch input:checked + .switch-track { background: var(--jade); }
+    .switch input:checked + .switch-track::after { transform: translateX(14px); }
+    .switch input:focus-visible + .switch-track { outline: 2px solid var(--prussian); outline-offset: 2px; }
+
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 999; display: none; max-width: 560px; padding: 11px 18px; background: var(--ink); color: #f1f0eb; border-radius: var(--r); font-size: 13px; box-shadow: 0 10px 30px rgba(20,21,24,.22); }
+
+    /* ---------- Narrower screens ---------- */
+    @media (max-width: 1120px) { .brand-tag { display: none; } .navlinks { gap: 20px; } .topnav-inner { gap: 24px; } }
+    @media (max-width: 860px) {
+      .topnav-inner { height: auto; flex-wrap: wrap; gap: 0 12px; padding-top: 10px; }
+      .navlinks { order: 3; flex-basis: 100%; height: 38px; overflow-x: auto; }
     }
-    html, body { background: var(--paper); }
-    body { color: var(--ink-2); }
-    /* nav */
-    .topnav { background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); box-shadow: none; }
-    .topnav-inner { height: 58px; }
-    .brand { color: var(--ink); gap: 9px; }
-    .brand-mark { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px #df794026; }
-    .brand-mark svg { display: none; }
-    .brand-name { font-size: 16px; color: var(--ink); }
-    .brand-name small { display: none; }
-    .navlinks a { color: #33484f; font-size: 14px; font-weight: 600; }
-    .navlinks a:hover { color: var(--sapphire); }
-    .navlinks a.active { color: var(--sapphire); border-bottom: 3px solid var(--gold); }
-    .nav-actions .btn.text { color: var(--ink); font-size: 13.5px; font-weight: 600; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 6px 12px; }
-    .nav-actions .btn.text:hover { color: var(--sapphire); border-color: var(--sapphire-2); background: #fff; }
-    /* header band (full width) */
-    body { overflow-x: clip; }
-    .hero { position: relative; isolation: isolate; background: none; border-bottom: 0; color: #fff; padding: 26px 0 24px; margin-bottom: 8px; }
-    .hero::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 100%); }
-    .eyebrow { color: #8fd3db; letter-spacing: 0.01em; text-transform: none; font-size: 14.5px; font-weight: 600; }
-    .hero h1, .hero h1 b { color: #fff; }
-    .hero h1 { font-weight: 700; }
-    .hero h1 b { color: #f3c969; }
-    .stat { border-left-color: rgba(255, 255, 255, 0.18); }
-    .stat .k { color: #b7d3d9; }
-    .stat .v, .stat:nth-child(2) .v { color: #fff; }
-    .stat:nth-child(3) .v { color: #f3c969; }
-    .stat .v small { color: #f3c969; }
-    .stat .meter { background: rgba(255, 255, 255, 0.2); }
-    .stat .meter span { background: #8fd3db; }
-    /* section headings with the orange rule */
-    .section-head { margin: 34px 0 14px; }
-    .section-head h2 { color: var(--ink); display: block; }
-    .section-head h2:not(.minor)::before { display: none; }
-    .section-head h2::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 10px; border-radius: 3px; background: var(--gold); }
-    .section-head h2 .hint { margin-left: 10px; }
-    /* cards */
-    .card { border-radius: var(--r-lg); border: 1px solid var(--line); box-shadow: 0 1px 2px #0f27300d; }
-    .card:hover { box-shadow: 0 6px 18px #0f273014; }
-    .convert-run { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%); border-radius: 0 var(--r-lg) var(--r-lg) 0; }
-    .run-k { color: #8fd3db; }
-    .convert-run .meter-lg span { background: #8fd3db; }
-    .run-btn.btn.dark { background: var(--gold); border-color: var(--gold); text-shadow: none; box-shadow: 0 10px 24px -12px rgba(217, 105, 47, 0.9); border-radius: 10px; }
-    .run-btn.btn.dark:hover { background: #c55d26; border-color: #c55d26; }
-    .btn { border-radius: 8px; }
-    .btn.dark { background: var(--sapphire); border-color: var(--sapphire); box-shadow: none; }
-    .btn.dark:hover { background: var(--sapphire-2); border-color: var(--sapphire-2); }
-    .btn:hover { border-color: var(--sapphire-2); }
-    .eyebrow, .label .step { color: var(--gold-ink); }
-    .hero .eyebrow { color: #8fd3db; }
-    .label em, .label em * { color: var(--gold-ink); }
-    .chip span { border-color: var(--line-strong); }
-    .chip:hover span { border-color: var(--sapphire-2); color: var(--sapphire); }
-    .chip input:checked + span { background: var(--sapphire); border-color: var(--sapphire); box-shadow: 0 4px 10px -6px rgba(7, 94, 102, 0.7); }
-    .flow-arrow svg { stroke: var(--gold); }
-    .ftype { background: var(--sapphire); border-color: var(--sapphire); }
-    .ftype.h5 { background: var(--navy); border-color: var(--navy); color: #f3c969; }
-    .lib-row.active { background: var(--sapphire-soft); }
-    .lib-row.active::before { background: var(--sapphire); }
-    .tab-btn.active { color: var(--sapphire); border-bottom-color: var(--gold); }
-    .qc { background: #f7fafb; }
-    .select, .field-input, .modal-input, .input-group { border-radius: 8px; }
-    /* footer band */
-    footer { position: relative; isolation: isolate; color: #b9cbd0; padding: 28px 0 34px; margin-top: 40px; border-top: 0; }
-    footer::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: -40px; left: calc(50% - 50vw); right: calc(50% - 50vw); background: #17323a; }
-    footer span:first-child { color: #fff; font-weight: 700; }
-    @media (max-width: 700px) { section.card { overflow-x: auto; } .tab-pane { min-width: 0; } }
+    @media (max-width: 1240px) {
+      .strip-inner { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .pipeline { grid-column: 1 / -1; border-left: 0; border-top: 1px solid #2c2f37; padding: 10px 0 0; margin-top: 10px; }
+    }
+    @media (max-width: 1060px) {
+      .convert { grid-template-columns: 1fr; }
+      .convert-run { border-left: 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1.3fr; column-gap: 28px; }
+      .run-foot { grid-column: 1 / -1; }
+      .pattern-grid { grid-template-columns: 1fr; }
+      .lib-head, .lib-row { grid-template-columns: 58px minmax(0, 1fr) 80px 170px 170px; }
+      .c-date { display: none; }
+    }
+    @media (max-width: 760px) {
+      .wrap { padding: 0 16px; }
+      .convert-run { grid-template-columns: 1fr; }
+      .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cfield-head .exts { white-space: normal; }
+      .pipeline { flex-wrap: wrap; gap: 6px; overflow: visible !important; }
+      .pipeline .wire { display: none; }
+      .path, .cfield .line { flex-wrap: wrap !important; }
+      .path input { flex: 1 1 100%; }
+      .wl-row { flex-wrap: wrap; }
+      .wl-row .select { flex: 1 1 40%; }
+      .topnav-inner { height: auto; flex-wrap: wrap; gap: 10px 12px; padding-top: 10px; }
+      .brand-tag { display: none; }
+      .navlinks { order: 3; flex-basis: 100%; height: 38px; gap: 20px; overflow-x: auto; }
+      .nav-actions { margin-left: auto; }
+      .strip-inner { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid #2c2f37; padding-top: 8px; margin-top: 6px; }
+      .pipeline { overflow-x: auto; }
+      .wire { width: 12px; margin: 0 6px; }
+      .cgrid { grid-template-columns: 1fr; }
+      .cfield { padding: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      section.card.library { overflow-x: auto; }
+      .scan-list, .lib-head, .lib-tools { min-width: 640px; }
+      .section-head { flex-wrap: wrap; }
+      #xrdCanvas { height: 300px; }
+      .readout { flex-direction: column; }
+    }
   </style>
 </head>
 <body>
-  <!-- ================= Header ================= -->
+  <!-- ================= Top bar ================= -->
   <header class="topnav">
-    <div class="topnav-inner">
+    <div class="wrap topnav-inner">
       <a class="brand" href="#top" onclick="navTo('top'); return false;">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16181d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2.5 16h3.2l1.8-4.5 2 6 2.6-13 2.4 11.5 1.6-4 1.3 4H21.5"/>
-          </svg>
-        </span>
-        <span class="brand-name">XRD Data Bridge<small>Self-driving Lab</small></span>
+        <span class="brand-name">XRD Data Bridge</span>
+        <span class="brand-tag">Self-driving Lab</span>
       </a>
       <nav class="navlinks">
         <a href="#sec-convert" data-nav="convert" class="active" onclick="navTo('convert'); return false;">Conversion</a>
@@ -609,32 +355,34 @@
         <a href="#sec-results" data-nav="results" class="nav-disabled" aria-disabled="true" tabindex="-1" title="Not available yet" onclick="return false;">Results</a>
       </nav>
       <div class="nav-actions">
-        <button class="btn text" onclick="openSetupModal()">ICDD Guide</button>
-        <button class="btn text" onclick="openSettings()">Settings</button>
+        <button class="btn" onclick="openSetupModal()">ICDD Guide</button>
+        <button class="btn" onclick="openSettings()">Settings</button>
       </div>
     </div>
   </header>
 
-  <main class="page" id="top">
-    <!-- ================= Hero ================= -->
-    <section class="hero">
-      <div>
-        <div class="eyebrow">Self-driving Lab · X-ray Diffraction</div>
-        <h1>Raw scans in. <b>Other formats out.</b></h1>
+  <!-- ================= Telemetry strip ================= -->
+  <div class="strip" id="top">
+    <div class="wrap strip-inner">
+      <div class="stat"><span class="k">Scans</span><span class="v" id="kpiTotal">0</span></div>
+      <div class="stat">
+        <span class="k">Converted</span>
+        <span class="v"><span id="kpiReady">0</span><small id="kpiReadyPct">0%</small></span>
+        <div class="meter"><span id="kpiBar"></span></div>
       </div>
-      <div class="stats">
-        <div class="stat"><div class="k">Scans</div><div class="v tabular" id="kpiTotal">0</div></div>
-        <div class="stat">
-          <div class="k">Converted</div>
-          <div class="v tabular"><span id="kpiReady">0</span><small id="kpiReadyPct">0%</small></div>
-          <div class="meter"><span id="kpiBar"></span></div>
-        </div>
-        <div class="stat"><div class="k">Pending</div><div class="v tabular" id="kpiPending">0</div></div>
-        <div class="stat"><div class="k">ICDD matches</div><div class="v tabular" id="kpiPhases">0</div></div>
+      <div class="stat"><span class="k">Pending</span><span class="v" id="kpiPending">0</span></div>
+      <div class="stat"><span class="k">ICDD matches</span><span class="v" id="kpiPhases">0</span></div>
+      <div class="pipeline" id="pipeline" aria-label="Automation pipeline">
+        <span class="stage" data-stage="ingest" title="Scans loaded"><i></i><b>01</b>Ingest</span><span class="wire"></span>
+        <span class="stage" data-stage="remap" title="Converted to the selected formats (2θ re-mapped if a target anode is set)"><i></i><b>02</b>Bragg re-map</span><span class="wire"></span>
+        <span class="stage" data-stage="qc" title="Quality check of the selected scan"><i></i><b>03</b>Auto-QC</span><span class="wire"></span>
+        <span class="stage" data-stage="icdd" title="Passed QC: ready for HighScore ICDD Search &amp; Match"><i></i><b>04</b>ICDD ready</span>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- ================= Data conversion (primary) ================= -->
+  <main class="wrap page">
+    <!-- ================= Data conversion ================= -->
     <div class="section-head" id="sec-convert">
       <h2>Data conversion</h2>
       <div class="aside">Raw files are never modified</div>
@@ -642,93 +390,91 @@
     <section class="card convert">
       <div class="convert-form">
         <div id="staleServer" class="stale-banner" style="display:none;">The bridge server running now is an older version, so format and wavelength options cannot be saved. Close the bridge's black console window and double-click <b>start_xrd_bridge.bat</b> again.</div>
-        <div class="flow">
-          <div class="path-field">
-            <label class="label" for="inputDir"><span class="step">Source</span>Raw data folder <em>.hdf5 · .xrdml · .raw · .xy · .asc · .dat</em></label>
-            <div class="input-group lg">
-              <input id="inputDir" type="text" placeholder="Select the raw XRD data folder..." />
-              <button onclick="browseFolder('input_dir')">Browse</button>
+        <div class="cgrid">
+          <div class="cfield">
+            <div class="cfield-head"><label class="eyebrow" for="inputDir">Source</label><span class="exts">.hdf5 · .h5 · .xrdml · .raw · .xy · .asc · .dat</span></div>
+            <div class="path">
+              <input id="inputDir" type="text" placeholder="No folder selected" onchange="saveConfig()" spellcheck="false" />
+              <button class="btn primary" onclick="browseFolder('input_dir')">Select folder</button>
+              <button class="btn" onclick="showDemo()" title="Load 3 typical XRD sample scans (kept in memory, nothing is written)">Load demo</button>
             </div>
+            <div class="line"><button id="pickFilesLink" class="linkbtn" onclick="browseFolder('input_files')" hidden>or select individual files</button></div>
           </div>
-          <div class="flow-arrow" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f59f00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 7l5 5-5 5"/></svg>
-          </div>
-          <div class="path-field" id="customOutWrap">
-            <label class="label" for="customOutputDir"><span class="step">Destination</span>HighScore output folder <em>mirrors subfolders</em></label>
-            <div class="input-group lg">
-              <input id="customOutputDir" type="text" placeholder="e.g. C:\HighScore_Inbox" />
-              <button onclick="browseFolder('custom_output_dir')">Browse</button>
+
+          <div class="cfield">
+            <div class="cfield-head"><label class="eyebrow" for="outputMode">Destination</label><span class="hint">Converted files only</span></div>
+            <div class="line" style="flex-wrap:nowrap;">
+              <select id="outputMode" class="select" onchange="toggleCustomOut(); saveConfig()" aria-label="Destination mode" style="flex:none;">
+                <option value="custom_dir">Separate folder</option>
+                <option value="same_dir">Same folder</option>
+              </select>
+              <div class="path" id="customOutWrap">
+                <input id="customOutputDir" type="text" placeholder="e.g. C:\HighScore_Inbox" onchange="saveConfig()" spellcheck="false" aria-label="Output folder" />
+                <button class="btn" onclick="browseFolder('custom_output_dir')">Browse</button>
+              </div>
             </div>
+            <label class="check"><input id="includeSubfolders" type="checkbox" onchange="saveConfig()" />Mirror subfolders</label>
           </div>
-        </div>
-        <div class="convert-grid">
-          <div class="opt">
-            <span class="label">Output formats <em>pick one or more</em></span>
+
+          <div class="cfield">
+            <div class="cfield-head"><span class="eyebrow">Formats</span><span class="hint">Pick one or more</span></div>
             <div class="chips" id="formatChips">
-              <label class="chip"><input type="checkbox" value="xrdml" onchange="onFormatsChange()" /><span>.xrdml</span></label>
-              <label class="chip"><input type="checkbox" value="asc" onchange="onFormatsChange()" /><span>.asc</span></label>
-              <label class="chip"><input type="checkbox" value="xy" onchange="onFormatsChange()" /><span>.xy</span></label>
-              <label class="chip"><input type="checkbox" value="dat" onchange="onFormatsChange()" /><span>.dat</span></label>
-              <label class="chip" title="Bruker RAW1.01"><input type="checkbox" value="raw" onchange="onFormatsChange()" /><span>.raw</span></label>
+              <label class="chip on"><input type="checkbox" value="xrdml" checked onchange="onFormatsChange()" /><span><b>.xrdml</b><small>PANalytical</small></span></label>
+              <label class="chip on"><input type="checkbox" value="asc" checked onchange="onFormatsChange()" /><span><b>.asc</b><small>2θ–I ASCII</small></span></label>
+              <label class="chip"><input type="checkbox" value="xy" onchange="onFormatsChange()" /><span><b>.xy</b><small>2-col 2θ·I</small></span></label>
+              <label class="chip"><input type="checkbox" value="dat" onchange="onFormatsChange()" /><span><b>.dat</b><small>2-col text</small></span></label>
+              <label class="chip" title="Bruker DIFFRAC RAW1.01 (version 3)"><input type="checkbox" value="raw" onchange="onFormatsChange()" /><span><b>.raw</b><small>Bruker v3</small></span></label>
             </div>
           </div>
-          <div class="opt">
-            <span class="label">Wavelength <em>re-map 2θ by Bragg's law</em></span>
+
+          <div class="cfield">
+            <div class="cfield-head"><label class="eyebrow" for="anodeSelect">Wavelength</label><span class="hint">2θ re-mapped by Bragg's law</span></div>
             <div class="wl-row">
-              <select id="anodeSelect" class="select" onchange="saveConfig()" title="Anode the data was measured with">
-                <option value="Cu">Cu Kα1 · 1.5406 Å</option>
-                <option value="Co">Co Kα1 · 1.7890 Å</option>
-                <option value="Mo">Mo Kα1 · 0.7093 Å</option>
-                <option value="Cr">Cr Kα1 · 2.2898 Å</option>
-                <option value="Fe">Fe Kα1 · 1.9360 Å</option>
-                <option value="Ag">Ag Kα1 · 0.5594 Å</option>
+              <span class="wl-k">Measured</span>
+              <select id="anodeSelect" class="select" onchange="updateRunSummary(); saveConfig()" title="Anode the data was measured with">
+                <option value="Cu">Cu Kα1 1.5406 Å</option>
+                <option value="Co">Co Kα1 1.7890 Å</option>
+                <option value="Mo">Mo Kα1 0.7093 Å</option>
+                <option value="Cr">Cr Kα1 2.2898 Å</option>
+                <option value="Fe">Fe Kα1 1.9360 Å</option>
+                <option value="Ag">Ag Kα1 0.5594 Å</option>
               </select>
               <span class="wl-arrow" aria-hidden="true">→</span>
-              <select id="targetAnodeSelect" class="select" onchange="saveConfig()" title="Convert to this anode">
+              <span class="wl-k">Output</span>
+              <select id="targetAnodeSelect" class="select" onchange="updateRunSummary(); saveConfig()" title="Convert to this anode" aria-label="Output wavelength">
                 <option value="">Keep original</option>
-                <option value="Cu">Cu Kα1 · 1.5406 Å</option>
-                <option value="Co">Co Kα1 · 1.7890 Å</option>
-                <option value="Mo">Mo Kα1 · 0.7093 Å</option>
-                <option value="Cr">Cr Kα1 · 2.2898 Å</option>
-                <option value="Fe">Fe Kα1 · 1.9360 Å</option>
-                <option value="Ag">Ag Kα1 · 0.5594 Å</option>
+                <option value="Cu">Cu Kα1 1.5406 Å</option>
+                <option value="Co">Co Kα1 1.7890 Å</option>
+                <option value="Mo">Mo Kα1 0.7093 Å</option>
+                <option value="Cr">Cr Kα1 2.2898 Å</option>
+                <option value="Fe">Fe Kα1 1.9360 Å</option>
+                <option value="Ag">Ag Kα1 0.5594 Å</option>
               </select>
             </div>
-          </div>
-        </div>
-        <div class="convert-opts">
-          <label class="opt">
-            <span class="label">Output folder</span>
-            <select id="outputMode" class="select" onchange="toggleCustomOut(); saveConfig()">
-              <option value="custom_dir">Separate folder</option>
-              <option value="same_dir">Same folder</option>
-            </select>
-          </label>
-          <label class="switch">
-            <input id="includeSubfolders" type="checkbox" onchange="saveConfig()" />
-            <span class="switch-track"></span>
-            <span>Mirror user subfolders</span>
-          </label>
-          <div class="opt-actions">
-            <button class="btn" onclick="saveConfig()">Save paths</button>
-            <button class="btn text" onclick="openSettings()">Advanced settings</button>
+            <div class="wl-tele" id="wlTele">λ_in = 1.54060 Å → λ_out = 1.54060 Å · d-spacing preserved · Δ2θ(30°) = 0.000°</div>
           </div>
         </div>
       </div>
 
       <aside class="convert-run">
-        <div class="run-k">Run conversion</div>
-        <button class="btn dark run-btn" onclick="convertAll()">Convert All <span class="sub" id="runSub">.xrdml + .asc</span></button>
-        <div class="run-progress">
-          <div class="run-row"><span>Converted</span><span class="tabular" id="runReady">0 / 0</span></div>
-          <div class="meter-lg"><span id="runBar"></span></div>
+        <div>
+          <div class="eyebrow">Run</div>
+          <dl class="run-spec">
+            <dt>Formats</dt><dd id="runSub">2 selected (.xrdml, .asc)</dd>
+            <dt>Wavelength</dt><dd id="runLambda">Keep original (1.5406 Å)</dd>
+            <dt>Metadata</dt><dd>Sample · anode · λ headers</dd>
+            <dt>Auto-QC</dt><dd>SNR · FWHM · phase</dd>
+          </dl>
         </div>
-        <div class="rule"></div>
-        <button id="watchBtn" class="watch" onclick="toggleWatch()">
-          <span id="watchDot" class="dot"></span>
-          <span id="watchLabel">Live watch: Off</span>
-        </button>
-        <div class="run-note">With live watch on, new scans are converted automatically as soon as they land in the raw folder.</div>
+        <div class="run-mid">
+          <button id="runBtn" class="run-btn" onclick="convertAll()" disabled><span id="runLabel">Convert All</span></button>
+          <div class="meter-lg ticked"><span id="runBar"></span></div>
+          <div class="run-prog"><span>Converted <span class="tabular" id="runPct">0%</span></span><span class="tabular" id="runReady">0 / 0</span></div>
+        </div>
+        <div class="run-foot">
+          <div class="run-row" style="border:0;padding:0;"><span>Live watch: <span id="runWatchState">Off</span> · <button class="linkbtn" onclick="openSettings()">Settings</button></span></div>
+          <div class="run-note">Local processing only — files never leave this device.</div>
+        </div>
       </aside>
     </section>
 
@@ -736,17 +482,18 @@
     <div class="section-head" id="sec-library">
       <h2>Scan library</h2>
       <div class="aside">
+        <span id="demoTag" class="demo-tag" hidden><i></i>Demo dataset · <button class="linkbtn" onclick="clearDemo()">Clear</button></span>
         <span id="folderCountBadge" class="tabular">0 files</span>
         <button id="convertSubBtn" class="btn sm" onclick="convertSelectedFolder()" style="display:none;">Convert folder</button>
         <button class="btn sm" onclick="refreshState()">Refresh</button>
       </div>
     </div>
-    <section class="card">
+    <section class="card library">
       <div class="lib-tools">
-        <select id="subfolderFilter" class="select" onchange="renderFiles(currentState ? currentState.sources : [])" style="min-width: 220px;">
+        <select id="subfolderFilter" class="select" onchange="renderFiles()" style="min-width: 220px;">
           <option value="">All users / subfolders</option>
         </select>
-        <input id="fileSearch" class="field-input" type="text" placeholder="Search filename..." oninput="renderFiles(currentState ? currentState.sources : [])" style="flex:1; min-width: 180px;" />
+        <input id="fileSearch" class="field-input" type="text" placeholder="Search filename" oninput="renderFiles()" style="flex:1; min-width: 180px;" />
       </div>
       <div class="lib-head">
         <span>Type</span>
@@ -759,36 +506,28 @@
       <div id="scanList" class="scan-list"></div>
     </section>
 
-    <!-- ================= Pattern (secondary) ================= -->
+    <!-- ================= Pattern + QC ================= -->
     <div class="section-head" id="sec-pattern">
-      <h2 class="minor">Diffraction pattern <span class="hint">preview of the selected scan</span></h2>
-      <div class="aside"><span id="plotMeta" class="tag tabular">Select a scan to inspect</span></div>
+      <h2>Diffraction pattern</h2>
+      <div class="aside"><span id="plotMeta" class="tabular">No scan selected</span></div>
     </div>
-    <section class="card pattern">
-      <div class="pattern-main">
-        <div class="pattern-head">
-          <div>
-            <h3 id="plotTitle">Diffraction Pattern Preview</h3>
-          </div>
-          <span class="legend"><span><i class="ln"></i>Intensity</span><span><i class="pk"></i>Top peaks</span></span>
+    <div class="pattern-grid">
+      <div class="plot-box">
+        <div class="plot-cap">
+          <span id="plotTitle">No scan selected</span>
+          <span class="legend"><span><i class="ln"></i>Intensity</span><span><i class="pk"></i>Top 5 peaks</span></span>
         </div>
         <canvas id="xrdCanvas"></canvas>
         <div class="readout">
-          <span id="hoverReadout" class="readout-live">Hover pattern to inspect 2θ, Intensity, and Bragg d-spacing</span>
-          <span>Top peaks annotated</span>
+          <span id="hoverReadout" class="readout-live">Hover the pattern for 2θ, d-spacing and relative intensity</span>
         </div>
       </div>
-      <aside id="qcBox" class="qc">
-        <div>
-          <div class="qc-k">Autonomous QC</div>
-          <div class="qc-empty" style="margin-top:10px;">Select a scan to run the quality check.</div>
-        </div>
-      </aside>
-    </section>
+      <aside id="qcBox" class="card qc"></aside>
+    </div>
 
     <!-- ================= Results ================= -->
     <div class="section-head section-disabled" id="sec-results">
-      <h2 class="minor">Results &amp; records</h2>
+      <h2>Results &amp; records</h2>
       <div class="aside">Not available yet</div>
     </div>
     <section class="card section-disabled" inert aria-disabled="true" title="Not available yet">
@@ -823,18 +562,28 @@
 
     <footer>
       <span>XRD Data Bridge · local XRD format converter</span>
-      <span>XRDML v1.3 · non-destructive conversion</span>
+      <span class="tabular">XRDML v1.3 · non-destructive conversion</span>
     </footer>
   </main>
 
-  <!-- Advanced Settings Modal -->
+  <!-- Settings Modal -->
   <dialog id="settingsDialog">
     <div class="modal-head">
-      <h3>Advanced HighScore &amp; HDF5 Settings</h3>
+      <h3>Settings</h3>
       <button class="btn text sm" onclick="closeSettings()">Close</button>
     </div>
     <div class="modal-body">
       <div class="form-grid">
+        <div class="field full">
+          <label>Live watch</label>
+          <div class="row">
+            <button id="watchBtn" class="watch" onclick="toggleWatch()">
+              <span id="watchDot" class="dot"></span>
+              <span id="watchLabel">Live watch: Off</span>
+            </button>
+            <span class="hint">New scans are converted automatically as soon as they land in the raw folder.</span>
+          </div>
+        </div>
         <div class="field full">
           <label for="highscoreExe">HighScorePlus.exe / DataViewer.exe path</label>
           <div class="row" style="flex-wrap:nowrap;">
@@ -858,11 +607,11 @@
           </label>
         </div>
         <div class="field">
-          <label for="angleDs">HDF5 2Theta dataset override (optional)</label>
+          <label for="angleDs">HDF5 2θ dataset override</label>
           <input id="angleDs" class="modal-input" type="text" placeholder="Leave blank for auto-detection" />
         </div>
         <div class="field">
-          <label for="intensityDs">HDF5 intensity dataset override (optional)</label>
+          <label for="intensityDs">HDF5 intensity dataset override</label>
           <input id="intensityDs" class="modal-input" type="text" placeholder="Leave blank for auto-detection" />
         </div>
       </div>
@@ -894,7 +643,7 @@
       <button class="btn text sm" onclick="document.getElementById('setupDialog').close()">Close</button>
     </div>
     <div class="modal-body">
-      <div style="color: var(--muted); font-size: 13px;">Local files: xrd_sdl_bridge/highscore_scripts/HIGHSCORE_SETUP_GUIDE.md &amp; auto_search_match_icdd.pas</div>
+      <div style="color: var(--muted); font-size: 12.5px;" class="tabular">Local files: xrd_sdl_bridge/highscore_scripts/HIGHSCORE_SETUP_GUIDE.md &amp; auto_search_match_icdd.pas</div>
       <pre id="guideMdPre"></pre>
       <pre id="pascalPre"></pre>
     </div>
@@ -907,19 +656,263 @@
     let currentPreview = null;
     let selectedSourcePath = "";
     let showAllRows = false;
-    const PLOT_PAD_L = 74, PLOT_PAD_R = 16;
-    const FONT = '"DengXian", "等线", "Microsoft YaHei UI", sans-serif';
-    const FONT_LIGHT = '"DengXian Light", "DengXian", "等线", sans-serif';
+    const PLOT_PAD = { l: 58, r: 20, t: 40, b: 46 };
+    const MONO = '"IBM Plex Mono", ui-monospace, Consolas, monospace';
+    const SANS = '"Inter", "Segoe UI", system-ui, sans-serif';
 
     // Clear theme keys left by earlier builds (this design is light-only).
     try { localStorage.removeItem("xrdTheme"); localStorage.removeItem("xrdThemeChoice"); } catch (e) {}
 
+    /* ================= Built-in demo dataset (in memory, writes nothing) ================= */
+    // Line positions are stored as d-spacings (Å) so they work at any wavelength.
+    const PHASES = [
+      { name: "Silicon", pdf: "00-027-1402", d: [3.1355, 1.9201, 1.6375, 1.3577, 1.2459, 1.1086], hkl: ["111", "220", "311", "400", "331", "422"] },
+      { name: "Anatase TiO₂", pdf: "00-021-1272", d: [3.5200, 2.4310, 2.3780, 2.3320, 1.8920, 1.6999, 1.6665, 1.4808, 1.3641, 1.3378, 1.2649], hkl: ["101", "103", "004", "112", "200", "105", "211", "204", "116", "220", "215"] },
+      { name: "Rutile TiO₂", pdf: "00-021-1276", d: [3.2470, 2.4870, 2.1880, 1.6874, 1.6237, 1.3598], hkl: ["110", "101", "111", "211", "220", "301"] },
+      { name: "Cerianite CeO₂", pdf: "00-034-0394", d: [3.1240, 2.7060, 1.9130, 1.6320, 1.5620, 1.3530, 1.2410, 1.2100], hkl: ["111", "200", "220", "311", "222", "400", "331", "420"] },
+      { name: "Calcite CaCO₃", pdf: "00-005-0586", d: [3.8600, 3.0350, 2.4950, 2.2850, 2.0950, 1.9130, 1.8750], hkl: ["012", "104", "110", "113", "202", "018", "116"] },
+    ];
+    const SI_640F_A = 5.431144;  // NIST SRM 640f certified lattice parameter (Å)
+    const SI_HKL = [[1,1,1], [2,2,0], [3,1,1], [4,0,0], [3,3,1], [4,2,2], [3,3,3]];
+    const KA1 = 1.5406, KA2 = 1.54443;
+
+    const DEMO_SPECS = [
+      { name: "Si_640f_standard.xrdml", ext: ".xrdml", sub: "standards/NIST", kb: 412.6, ago: 38, seed: 7, max: 26000, bg: 160, fwhm: 0.062, zero: -0.004,
+        outputs: { asc: true }, lines: SI_HKL.slice(0, 5).map((h, i) => [SI_640F_A / Math.hypot(...h), [100, 55, 30, 6, 11][i]]) },
+      { name: "TiO2_anatase_batch04.hdf5", ext: ".hdf5", sub: "photocatalysis/batch04", kb: 1184.3, ago: 26, seed: 11, max: 9200, bg: 260, fwhm: 0.21, zero: 0.012,
+        outputs: { xrdml: true, asc: true }, lines: [[3.52, 100], [2.431, 7], [2.378, 20], [2.332, 8], [1.892, 35], [1.6999, 20], [1.6665, 20], [1.4808, 14], [1.3641, 6], [1.3378, 6], [1.2649, 5]] },
+      { name: "CeO2_highres_01.raw", ext: ".raw", sub: "catalysts/ceria", kb: 286.0, ago: 9, seed: 23, max: 18500, bg: 120, fwhm: 0.048, zero: 0.006,
+        outputs: { xrdml: false, asc: false }, lines: [[3.124, 100], [2.706, 29], [1.913, 51], [1.632, 44], [1.562, 5], [1.353, 6], [1.241, 16], [1.210, 8]] },
+    ];
+    const demoCache = {};
+
+    let demoOn = false;  // set by Load demo; in memory only, nothing is written to disk
+    function demoEnabled() { return demoOn; }
+    const ANODE_KA1 = { Cu: 1.540598, Co: 1.788996, Mo: 0.709319, Cr: 2.289760, Fe: 1.936042, Ag: 0.559421 };  // converter.ANODE_WAVELENGTHS
+
+    // Run-panel spec + live Bragg preview: d = λ / 2 sin θ is kept, so 2θ moves when λ changes.
+    function updateRunSummary() {
+      const fmts = selectedFormats();
+      document.getElementById("runSub").textContent = `${fmts.length} selected (${fmts.map(f => "." + f).join(", ")})`;
+      const a = document.getElementById("anodeSelect").value || "Cu";
+      const t = document.getElementById("targetAnodeSelect").value;
+      const li = ANODE_KA1[a], lo = t ? ANODE_KA1[t] : li;
+      document.getElementById("runLambda").textContent = t && t !== a ? `${a} → ${t} (${lo.toFixed(4)} Å)` : `Keep original (${li.toFixed(4)} Å)`;
+      const sin = (lo / li) * Math.sin((15 * Math.PI) / 180);
+      let d2t = sin < 1 ? (2 * Math.asin(sin) * 180) / Math.PI - 30 : null;
+      if (d2t != null && Math.abs(d2t) < 5e-4) d2t = 0;  // show 0.000°, never −0.000°
+      const shift = d2t == null ? "beyond 180°" : `${d2t > 0 ? "+" : d2t < 0 ? "−" : ""}${Math.abs(d2t).toFixed(3)}°`;
+      document.getElementById("wlTele").innerHTML = `λ_in = ${li.toFixed(5)} Å → λ_out = ${lo.toFixed(5)} Å · d-spacing preserved · Δ2θ(30°) = <em>${shift}</em>`;
+    }
+    function realSources(st = currentState) { return (st && st.sources) || []; }
+    function demoActive(st = currentState) { return !realSources(st).length && demoEnabled(); }
+
+    function stamp(minsAgo) {
+      const d = new Date(Date.now() - minsAgo * 60000);
+      const p = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    }
+
+    const demoSources = (() => {
+      let rows = null;
+      return () => rows || (rows = DEMO_SPECS.map(s => ({
+        path: `demo:${s.name}`, name: s.name, ext: s.ext, demo: true,
+        subfolder: s.sub, top_folder: s.sub.split("/")[0], size_kb: s.kb, mtime: stamp(s.ago),
+        ready: Object.values(s.outputs).every(Boolean),
+        outputs: Object.fromEntries(Object.entries(s.outputs).map(([f, ok]) => [f, { exists: ok, path: `${s.name.replace(/\.[^.]+$/, "")}.${f} (demo)` }])),
+      })));
+    })();
+
+    function viewSources(st = currentState) { return realSources(st).length ? realSources(st) : (demoEnabled() ? demoSources() : []); }
+
+    function rng(seed) {  // mulberry32
+      return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    }
+
+    function demoPreview(path) {
+      if (demoCache[path]) return demoCache[path];
+      const s = DEMO_SPECS.find(x => `demo:${x.name}` === path);
+      const rand = rng(s.seed);
+      const gauss = () => Math.sqrt(-2 * Math.log(rand() || 1e-9)) * Math.cos(2 * Math.PI * rand());
+      const step = 0.01, n = Math.round(70 / step) + 1;
+      const xs = new Array(n), ys = new Array(n);
+      const peaks = [];
+      for (const [d, rel] of s.lines) {
+        for (const [lam, k] of [[KA1, 1], [KA2, 0.5]]) {
+          const arg = lam / (2 * d);
+          if (arg >= 1) continue;
+          const c = 2 * Math.asin(arg) * 180 / Math.PI + s.zero;
+          const w = s.fwhm * (1 + 0.35 * Math.tan(c * Math.PI / 360));
+          peaks.push([c, (s.max * rel / 100) * k, w]);
+        }
+      }
+      for (let i = 0; i < n; i++) {
+        const x = 10 + i * step;
+        let y = s.bg * (0.55 + 0.45 * Math.exp(-(x - 10) / 30)) + s.bg * 0.9 * Math.exp(-(x - 10) / 6);
+        for (const [c, h, w] of peaks) {
+          const u = (x - c) / w;
+          if (Math.abs(u) > 40) continue;
+          y += h * (0.45 / (1 + 4 * u * u) + 0.55 * Math.exp(-4 * Math.LN2 * u * u));
+        }
+        xs[i] = Math.round(x * 100) / 100;
+        ys[i] = Math.max(0, Math.round(y + gauss() * Math.sqrt(y)));
+      }
+      const data = {
+        name: s.name.replace(/\.[^.]+$/, ""), demo: true, source_format: s.ext.slice(1), anode: "Cu", ka1: KA1,
+        total_points: n, two_theta: xs, intensity: ys,
+      };
+      data.qc = assessQc(xs, ys, KA1);
+      return (demoCache[path] = data);
+    }
+
+    /* ================= Quality metrics (shared by demo and real scans) ================= */
+    function pct(arr, p) {
+      const a = Float64Array.from(arr).sort();
+      return a.length ? a[Math.min(a.length - 1, Math.floor((p / 100) * (a.length - 1)))] : 0;
+    }
+
+    // Mirrors highscore_bridge.assess_scan_quality, so demo scans are judged by the same rules.
+    function assessQc(xs, ys, ka1) {
+      const baseline = pct(ys, 20);
+      const cut = pct(ys, 40);
+      const low = ys.filter(v => v <= cut);
+      const mean = low.reduce((a, b) => a + b, 0) / (low.length || 1);
+      const noise = Math.max(1, Math.sqrt(low.reduce((a, b) => a + (b - mean) ** 2, 0) / (low.length || 1)));
+      const maxCounts = Math.max(...ys);
+      const net = Math.max(0, maxCounts - baseline);
+      const snr = net / noise;
+      const thresh = Math.max(5 * noise, 0.025 * net, 25);
+      const dist = Math.max(3, Math.round(0.15 / Math.max(1e-4, xs[1] - xs[0])));
+      const found = [];
+      for (let i = 1; i < ys.length - 1; i++) {
+        if (ys[i] - baseline < thresh) continue;
+        let isMax = true;
+        for (let j = Math.max(0, i - dist); j <= Math.min(ys.length - 1, i + dist); j++) {
+          if (ys[j] > ys[i] || (ys[j] === ys[i] && j < i)) { isMax = false; break; }
+        }
+        if (isMax) found.push(i);
+      }
+      found.sort((a, b) => ys[b] - ys[a]);
+      const top = found.slice(0, 8).map(i => {
+        const s = Math.sin((xs[i] / 2) * Math.PI / 180);
+        return { two_theta: Math.round(xs[i] * 1000) / 1000, counts: ys[i], d_angstrom: Math.round((ka1 / (2 * s)) * 1e4) / 1e4 };
+      });
+      const fit = found.length >= 1 && snr >= 8 && net >= 100;
+      return {
+        peaks_present: found.length >= 1, fit_for_analysis: fit, peak_count: found.length,
+        max_counts: maxCounts, baseline_est: Math.round(baseline * 10) / 10, snr_estimate: Math.round(snr * 10) / 10,
+        recommendation: !found.length
+          ? "No distinct diffraction peaks detected → skip refinement, advance to next sample"
+          : !fit ? `Low signal-to-noise (SNR≈${snr.toFixed(1)}) → recommend a longer counting-time re-scan`
+          : `Good scan quality (detected ${found.length} peaks, SNR≈${snr.toFixed(1)}) → ready for HighScore ICDD Search & Match`,
+        top_peaks: top,
+      };
+    }
+
+    function nearestIndex(xs, x) {
+      let lo = 0, hi = xs.length - 1;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (xs[mid] < x) lo = mid + 1; else hi = mid; }
+      return (lo > 0 && Math.abs(xs[lo - 1] - x) < Math.abs(xs[lo] - x)) ? lo - 1 : lo;
+    }
+
+    // Half-maximum width and top-40% centroid of the peak nearest tth, above the baseline.
+    function measurePeak(xs, ys, tth, base) {
+      let i = nearestIndex(xs, tth);
+      for (let k = 0; k < 4; k++) { if (ys[i + 1] > ys[i]) i++; else if (ys[i - 1] > ys[i]) i--; }
+      const h = ys[i] - base;
+      if (h <= 0) return null;
+      const half = base + h / 2;
+      let l = i, r = i;
+      while (l > 0 && ys[l] > half) l--;
+      while (r < xs.length - 1 && ys[r] > half) r++;
+      if (ys[l] > half || ys[r] > half) return null;
+      const lerp = (a, b) => xs[a] + (half - ys[a]) * (xs[b] - xs[a]) / ((ys[b] - ys[a]) || 1);
+      const top = base + 0.6 * h;
+      let a = i, b = i;
+      while (a > 0 && ys[a - 1] > top) a--;
+      while (b < xs.length - 1 && ys[b + 1] > top) b++;
+      let sw = 0, sx = 0;
+      for (let k = a; k <= b; k++) { sw += ys[k] - top; sx += xs[k] * (ys[k] - top); }
+      return { width: lerp(r, r - 1) - lerp(l, l + 1), center: sw > 0 ? sx / sw : xs[i] };
+    }
+
+    const tthOf = (d, lam) => { const s = lam / (2 * d); return s < 1 ? 2 * Math.asin(s) * 180 / Math.PI : null; };
+
+    function computeMetrics(data) {
+      const qc = data.qc || {};
+      const xs = data.two_theta || [], ys = data.intensity || [];
+      const base = qc.baseline_est || pct(ys, 20);
+      const lam = data.ka1 || KA1;
+      const tops = qc.top_peaks || [];
+      const m = {};
+
+      const snr = Number(qc.snr_estimate) || 0;
+      m.snr = { val: snr.toFixed(1), tag: snr >= 50 ? "OPTIMAL" : snr >= 8 ? "ADEQUATE" : "LOW", ok: snr >= 8 };
+
+      const widths = tops.slice(0, 5).map(p => measurePeak(xs, ys, p.two_theta, base)).filter(Boolean).map(p => p.width);
+      if (widths.length) {
+        const w = widths.reduce((a, b) => a + b, 0) / widths.length;
+        m.fwhm = { val: `${w.toFixed(3)}°`, tag: w <= 0.10 ? "SHARP" : w <= 0.30 ? "NORMAL" : "BROAD", ok: w <= 0.30 };
+      } else m.fwhm = { val: "--", tag: "N/A", na: true };
+
+      // Zero shift is only meaningful against a certified standard: here NIST Si 640f.
+      if (/(^|[^a-z])si([^a-z]|$)|640/i.test(data.name || "") && xs.length) {
+        const shifts = [];
+        for (const hkl of SI_HKL) {
+          const ref = tthOf(SI_640F_A / Math.hypot(...hkl), lam);
+          if (ref == null || ref < xs[0] + 0.5 || ref > xs[xs.length - 1] - 0.5) continue;
+          const pk = tops.find(p => Math.abs(p.two_theta - ref) < 0.25);
+          const meas = pk && measurePeak(xs, ys, pk.two_theta, base);
+          if (meas) shifts.push(meas.center - ref);
+        }
+        if (shifts.length >= 2) {
+          let z = shifts.reduce((a, b) => a + b, 0) / shifts.length;
+          if (Math.abs(z) < 5e-4) z = 0;
+          m.zero = { val: `${z > 0 ? "+" : z < 0 ? "−" : ""}${Math.abs(z).toFixed(3)}°`, tag: Math.abs(z) <= 0.01 ? "WITHIN TOL" : "OFFSET", ok: Math.abs(z) <= 0.01, rule: `vs Si 640f · ${shifts.length} lines` };
+        }
+      }
+      if (!m.zero) m.zero = { val: "--", tag: "NO STANDARD", na: true, rule: "needs Si 640f in scan" };
+
+      if (ys.length > 20) {
+        const n10 = Math.max(5, Math.floor(ys.length * 0.1));
+        const b1 = pct(ys.slice(0, n10), 20), b2 = pct(ys.slice(-n10), 20);
+        const drift = (100 * Math.abs(b1 - b2)) / (Math.max(...ys) || 1);
+        m.drift = { val: `${drift.toFixed(1)}%`, tag: drift <= 5 ? "CLEAN" : "DRIFTING", ok: drift <= 5 };
+      } else m.drift = { val: "--", tag: "N/A", na: true };
+
+      m.phase = phaseCandidate(data, tops, lam);
+      return m;
+    }
+
+    function phaseCandidate(data, tops, lam) {
+      const stem = (data.name || "").toLowerCase();
+      const hs = ((currentState && currentState.phase_reports) || []).find(r => stem && String(r.Sample || "").toLowerCase().startsWith(stem));
+      if (hs) return { val: `${hs.CompoundName || "?"} (${hs.RefCode || "?"})${hs.Score ? ` · score ${hs.Score}` : ""}`, tag: "HIGHSCORE", ok: true, wrap: true, rule: "HighScore Search & Match" };
+      const xs = data.two_theta || [];
+      const obs = tops.map(p => p.two_theta);
+      if (!obs.length || !xs.length) return { val: "--", tag: "N/A", na: true, rule: "built-in line match" };
+      let best = null;
+      for (const ph of PHASES) {
+        const refs = ph.d.map(d => tthOf(d, lam)).filter(t => t != null && t > xs[0] + 0.5 && t < xs[xs.length - 1] - 0.5);
+        if (!refs.length) continue;
+        const hit = refs.filter(t => obs.some(o => Math.abs(o - t) <= 0.1)).length;
+        const explained = obs.filter(o => refs.some(t => Math.abs(o - t) <= 0.1)).length;
+        const score = (hit / refs.length) * (explained / obs.length);
+        if (!best || score > best.score) best = { ph, hit, n: refs.length, score };
+      }
+      if (best && best.score >= 0.4) {
+        return { val: `${best.ph.name} · PDF ${best.ph.pdf}`, tag: `${best.hit}/${best.n} LINES`, ok: true, wrap: true, rule: "built-in line match", phase: best.ph };
+      }
+      return { val: "No match in built-in set", tag: "RUN HIGHSCORE", na: true, wrap: true, rule: "built-in line match" };
+    }
+
+    /* ================= UI plumbing ================= */
     function navTo(key) {
       document.querySelectorAll(".navlinks a").forEach(a => a.classList.toggle("active", a.dataset.nav === key));
       if (key === "top") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
       const el = document.getElementById(`sec-${key}`);
       if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 84;
+        const y = el.getBoundingClientRect().top + window.scrollY - 70;
         window.scrollTo({ top: y, behavior: "smooth" });
       }
     }
@@ -935,10 +928,17 @@
     async function api(url, opts = {}) {
       if (window.browserBridge) return window.browserBridge.request(url, opts);
       const token = (document.querySelector('meta[name="bridge-token"]') || {}).content || "";
-      const res = await fetch(url, {
-        ...opts,
-        headers: { "Content-Type": "application/json", "X-Bridge-Token": token },
-      });
+      let res;
+      try {
+        res = await fetch(url, {
+          ...opts,
+          headers: { "Content-Type": "application/json", "X-Bridge-Token": token },
+        });
+      } catch (err) {  // no local bridge (page opened as a file, or the bridge is stopped)
+        const e = new Error("the desktop bridge is not running; start it with start_xrd_bridge.bat");
+        e.offline = true;
+        throw e;
+      }
       if (res.status === 401) {
         throw new Error("Session expired (the bridge was restarted) - please reload the page");
       }
@@ -980,6 +980,7 @@
         showToast("Select at least one output format");
       }
       boxes.forEach(b => b.closest(".chip").classList.toggle("on", b.checked));
+      updateRunSummary();
       saveConfig();
     }
 
@@ -1016,7 +1017,7 @@
         cb.closest(".chip").classList.toggle("on", cb.checked);
       });
       const tgt = c.target_anode && c.target_anode !== c.anode ? ` · → ${c.target_anode}` : "";
-      document.getElementById("runSub").textContent = fmts.map(f => "." + f).join(" + ") + tgt;
+      updateRunSummary();
       document.getElementById("ascFlavor").value = c.asc_flavor || "panalytical_2col";
       if (document.activeElement?.id !== "highscoreExe") {
         document.getElementById("highscoreExe").value = c.highscore_exe || "";
@@ -1031,16 +1032,36 @@
       toggleCustomOut();
     }
 
+    function updatePipeline() {
+      const srcs = viewSources();
+      const ready = srcs.filter(s => s.ready).length;
+      const qcOk = srcs.length > 0 && currentPreview && currentPreview.qc && srcs.some(s => s.path === selectedSourcePath);
+      const st = {
+        ingest: srcs.length ? "done" : "",
+        remap: !srcs.length ? "" : ready === srcs.length ? "done" : "active",
+        qc: qcOk ? "done" : srcs.length ? "active" : "",
+        icdd: !qcOk ? "" : currentPreview.qc.fit_for_analysis ? "gold" : "active",
+      };
+      const stages = [...document.querySelectorAll("#pipeline .stage")];
+      const wires = [...document.querySelectorAll("#pipeline .wire")];
+      stages.forEach((el, i) => {
+        el.className = `stage ${st[el.dataset.stage]}`;
+        if (wires[i]) wires[i].classList.toggle("done", st[el.dataset.stage] === "done" && ["done", "gold"].includes(st[stages[i + 1].dataset.stage]));
+      });
+    }
+
     function applyState(st) {
       currentState = st;
       const c = st.config;
       syncFormFromConfig(c);
 
-      const srcs = st.sources || [];
+      const srcs = viewSources(st);
+      const demo = demoActive(st);
       const readyCount = srcs.filter(s => s.ready).length;
       const phases = st.phase_reports || [];
-      const subs = st.subfolders || [];
+      const subs = demo ? [...new Set(srcs.map(s => s.top_folder))] : (st.subfolders || []);
       document.getElementById("folderCountBadge").textContent = `${srcs.length} files · ${readyCount} ready`;
+      document.getElementById("demoTag").hidden = !demo;
 
       const pct = srcs.length ? Math.round((readyCount / srcs.length) * 100) : 0;
       document.getElementById("kpiTotal").textContent = srcs.length;
@@ -1051,6 +1072,11 @@
       document.getElementById("kpiPhases").textContent = phases.length;
       document.getElementById("runReady").textContent = `${readyCount} / ${srcs.length}`;
       document.getElementById("runBar").style.width = `${pct}%`;
+      document.getElementById("runPct").textContent = `${pct}%`;
+      document.getElementById("runBtn").disabled = !srcs.length;
+      document.getElementById("runLabel").textContent = srcs.length ? `Convert ${srcs.length} scan${srcs.length === 1 ? "" : "s"}` : "Convert All";
+      document.getElementById("runBtn").title = demo ? "Demo: writes the demo batch into the raw folder first, then converts it" : "";
+      document.getElementById("runWatchState").textContent = c.watch_enabled ? "On" : "Off";
 
       const wBtn = document.getElementById("watchBtn");
       const wDot = document.getElementById("watchDot");
@@ -1071,16 +1097,17 @@
         subs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
       if (subs.includes(prevSel)) sel.value = prevSel;
 
-      renderFiles(srcs);
+      renderFiles();
       renderPhases(phases);
       renderLogs(st.logs || []);
+      updatePipeline();
     }
 
-    function renderFiles(sources) {
+    function renderFiles(sources = viewSources()) {
       const listEl = document.getElementById("scanList");
       const subFilt = document.getElementById("subfolderFilter").value;
       const txtFilt = (document.getElementById("fileSearch").value || "").trim().toLowerCase();
-      document.getElementById("convertSubBtn").style.display = subFilt ? "inline-flex" : "none";
+      document.getElementById("convertSubBtn").style.display = subFilt && !demoActive() ? "inline-flex" : "none";
 
       const filtered = (sources || []).filter(f => {
         if (subFilt && f.top_folder !== subFilt) return false;
@@ -1089,7 +1116,15 @@
       });
 
       if (!filtered.length) {
-        listEl.innerHTML = '<div class="empty-state">No matching .hdf5 / .h5 / .xy scans found.<br/>Select your raw XRD folder in <strong>Data conversion</strong>, or generate demo data in <strong>Advanced settings</strong>.</div>';
+        listEl.innerHTML = (sources || []).length
+          ? '<div class="empty-state">No scans match this filter.</div>'
+          : `<div class="empty-state">No scans yet. Select a raw data folder, or load three demo scans to try the full workflow.
+               <span class="exts">.hdf5 · .h5 · .xrdml · .raw · .xy · .asc · .dat</span>
+               <div class="empty-actions">
+                 <button class="btn" onclick="browseFolder('input_dir')">Select raw folder</button>
+                 <button class="btn jade" onclick="showDemo()">Load demo scans</button>
+               </div>
+             </div>`;
         return;
       }
 
@@ -1100,26 +1135,31 @@
         const isActive = f.path === selectedSourcePath;
         const isH5 = f.ext === ".hdf5" || f.ext === ".h5";
         const folder = f.subfolder && f.subfolder !== "." ? escapeHtml(f.subfolder) : "root";
-        const h5Btn = isH5
-          ? `<button class="btn link muted" onclick='event.stopPropagation(); inspectH5(${escapeHtml(JSON.stringify(f.path))})'>H5 Tree</button>`
+        const p = escapeHtml(JSON.stringify(f.path));
+        const h5Btn = isH5 && !f.demo
+          ? `<button class="btn link muted" onclick='event.stopPropagation(); inspectH5(${p})'>H5 Tree</button>`
           : "";
         const hsBtn = f.xrdml_exists && !window.browserBridge
           ? `<button class="btn link gold" onclick='event.stopPropagation(); openInHighScore(${escapeHtml(JSON.stringify(f.xrdml_path))})'>HighScore ↗</button>`
           : "";
+        const exportBtn = f.demo
+          ? `<button class="btn link" disabled title="Demo preview: use Load demo batch to write real files">Export</button>`
+          : `<button class="btn link" onclick='event.stopPropagation(); convertOne(${p})'>Export</button>`;
 
         return `
-          <div class="lib-row ${isActive ? "active" : ""}" onclick='previewScan(${escapeHtml(JSON.stringify(f.path))})'>
+          <div class="lib-row ${isActive ? "active" : ""}" onclick='previewScan(${p})'>
             <span class="ftype ${isH5 ? "h5" : ""}">${escapeHtml(f.ext.replace(".", "").toUpperCase())}</span>
             <div style="min-width:0;">
               <div class="fname" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</div>
               <div class="fsub">${folder}</div>
             </div>
-            <span class="cell c-size r">${f.size_kb} KB</span>
+            <span class="cell c-size r">${Number(f.size_kb).toFixed(1)} KB</span>
             <span class="cell c-date">${escapeHtml(f.mtime)}</span>
-            <span class="status">${Object.entries(f.outputs || {}).map(([fmt, o]) => `<span class="${o.exists ? "ok" : ""}" title="${escapeHtml(o.path)}">${fmt.toUpperCase()}</span>`).join("") || '<span>—</span>'}</span>
+            <span class="status">${Object.entries(f.outputs || {}).map(([fmt, o]) => `<span class="${o.exists ? "ok" : ""}" title="${escapeHtml(o.path)}">.${fmt}</span>`).join("") || '<span>—</span>'}</span>
             <span class="row-actions">
               ${h5Btn}
-              <button class="btn link" onclick='event.stopPropagation(); convertOne(${escapeHtml(JSON.stringify(f.path))})'>Convert</button>
+              <button class="btn link" onclick='event.stopPropagation(); previewScan(${p}); navTo("pattern")'>Inspect</button>
+              ${exportBtn}
               ${hsBtn}
             </span>
           </div>
@@ -1127,9 +1167,24 @@
       }).join("");
 
       if (filtered.length > limit) {
-        html += `<div class="empty-state" style="padding:16px;">Showing ${limit} of ${filtered.length} scans. <button class="btn sm" onclick="showAllRows=true; renderFiles(currentState.sources)">Show all (${filtered.length})</button></div>`;
+        html += `<div class="empty-state" style="min-height:0;padding:16px;">Showing ${limit} of ${filtered.length} scans. <button class="btn sm" onclick="showAllRows=true; renderFiles()">Show all (${filtered.length})</button></div>`;
       }
       listEl.innerHTML = html;
+    }
+
+    function clearDemo() {
+      demoOn = false;
+      if (selectedSourcePath.startsWith("demo:")) { selectedSourcePath = ""; currentPreview = null; showPreview(null); }
+      if (currentState) applyState(currentState);
+      else { renderFiles(); updatePipeline(); }
+    }
+
+    function showDemo() {
+      demoOn = true;
+      if (currentState) applyState(currentState); else renderFiles();
+      const first = viewSources()[0];
+      if (first) previewScan(first.path);
+      if (realSources().length) showToast("Real scans are loaded, so they are shown instead of the demo");
     }
 
     function renderPhases(rows) {
@@ -1141,7 +1196,7 @@
       }
       tbody.innerHTML = rows.map(r => `
         <tr>
-          <td style="font-weight:700;">${escapeHtml(r.Sample || "")}</td>
+          <td style="font-weight:600;">${escapeHtml(r.Sample || "")}</td>
           <td class="tabular">${escapeHtml(r.RefCode || "")}</td>
           <td>${escapeHtml(r.CompoundName || "")}</td>
           <td>${escapeHtml(r.Formula || "")}</td>
@@ -1158,11 +1213,11 @@
         return;
       }
       box.innerHTML = logs.map(l => {
-        const lvlColor = l.level === "ERROR" ? "var(--err)" : "var(--gold-ink)";
+        const lvlColor = l.level === "ERROR" ? "var(--accent)" : "var(--jade)";
         return `
           <div class="log-row">
             <span class="tabular" style="color:var(--muted);">${escapeHtml(l.time)}</span>
-            <span style="letter-spacing:0.12em; font-size:11.5px; color:${lvlColor};">${escapeHtml(l.level)}</span>
+            <span class="tabular" style="font-size:11px; color:${lvlColor};">${escapeHtml(l.level)}</span>
             <span style="color:var(--ink-2);">${escapeHtml(l.message)}</span>
           </div>
         `;
@@ -1173,10 +1228,14 @@
       try {
         const st = await api("/api/state");
         applyState(st);
-        if (!currentPreview && st.sources && st.sources.length) {
-          previewScan(st.sources[0].path);
-        }
+        const view = viewSources();
+        const onDemo = selectedSourcePath.startsWith("demo:");
+        if (view.length && (!currentPreview || (onDemo && !view[0].demo))) previewScan(view[0].path);
       } catch (e) {
+        if (e.offline) {  // stay quietly in local / demo mode
+          if (!currentState) { renderFiles(); updatePipeline(); }
+          return;
+        }
         showToast("Refresh failed: " + e.message);
       }
     }
@@ -1202,7 +1261,7 @@
         if (closeAfter) closeSettings();
         showToast("Settings saved");
       } catch (e) {
-        showToast("Save failed: " + e.message);
+        if (!e.offline) showToast("Save failed: " + e.message);
       }
     }
 
@@ -1251,14 +1310,17 @@
         const res = await api("/api/generate-demo", { method: "POST", body: "{}" });
         applyState(res.state);
         closeSettings();
-        showToast(`Generated ${res.created.length} demo files`);
+        showToast(`Wrote ${res.created.length} demo files into the raw folder`);
         if (res.state.sources.length) previewScan(res.state.sources[0].path);
+        return true;
       } catch (e) {
         showToast("Generation failed: " + e.message);
+        return false;
       }
     }
 
     async function convertAll() {
+      if (demoActive() && !(await generateDemo())) return;
       try {
         const res = await api("/api/convert-all", { method: "POST", body: "{}" });
         applyState(res.state);
@@ -1331,253 +1393,273 @@
       }
     }
 
+    function showPreview(data) {
+      const title = document.getElementById("plotTitle");
+      const meta = document.getElementById("plotMeta");
+      if (data) {
+        const src = viewSources().find(s => s.path === selectedSourcePath);
+        title.textContent = `${src ? src.name : data.name} · ${data.anode} Kα1 ${data.ka1.toFixed(4)} Å`;
+        meta.textContent = `${data.source_format.toUpperCase()} · ${data.total_points} pts${data.demo ? " · demo" : ""}`;
+        meta.style.color = "var(--ink-2)";
+      } else {
+        title.textContent = "No scan selected";
+        meta.textContent = "No scan selected";
+        meta.style.color = "";
+        document.getElementById("hoverReadout").textContent = "Hover the pattern for 2θ, d-spacing and relative intensity";
+      }
+      drawPlot(data);
+      renderQc(data);
+      updatePipeline();
+    }
+
     async function previewScan(path) {
       selectedSourcePath = path;
-      if (currentState) renderFiles(currentState.sources || []);
+      renderFiles();
       try {
-        const data = await api(`/api/preview?path=${encodeURIComponent(path)}`);
+        const data = path.startsWith("demo:") ? demoPreview(path) : await api(`/api/preview?path=${encodeURIComponent(path)}`);
+        if (selectedSourcePath !== path) return;
         currentPreview = data;
-        document.getElementById("plotTitle").textContent = data.name;
-        document.getElementById("plotMeta").textContent = `${data.source_format.toUpperCase()} · ${data.anode} Kα1 ${data.ka1.toFixed(4)} Å · ${data.total_points} pts`;
         document.getElementById("xrdmlPreviewPre").textContent =
-          data.xrdml_preview || "This scan has not been converted to .xrdml yet. Click Convert to generate its XRDML v1.3 file.";
-        drawPlot(data);
-        renderQc(data.qc);
+          data.xrdml_preview || "This scan has not been converted to .xrdml yet. Click Export to generate its XRDML v1.3 file.";
+        showPreview(data);
       } catch (e) {
         showToast("Preview failed: " + e.message);
       }
     }
 
-    function renderQc(qc) {
+    const QC_ROWS = [
+      ["snr", "Signal-to-noise (SNR)", "net peak / noise σ"],
+      ["fwhm", "Avg. peak FWHM", "top 5 peaks"],
+      ["zero", "Zero-shift offset", "vs certified standard"],
+      ["drift", "Background drift", "low vs high 2θ baseline"],
+      ["phase", "ICDD phase match", "built-in line match"],
+    ];
+
+    function renderQc(data) {
       const box = document.getElementById("qcBox");
-      box.style.display = "flex";
-      const ok = !!qc.fit_for_analysis;
-      const peaks = (qc.top_peaks || []).slice(0, 6);
-      const rows = peaks.length
-        ? peaks.map((p, i) => `<tr><td>${String(i + 1).padStart(2, "0")}</td><td>${escapeHtml(p.two_theta)}°</td><td class="r">d = ${escapeHtml(p.d_angstrom)} Å</td></tr>`).join("")
-        : '<tr><td></td><td colspan="2" style="color:var(--muted);">None</td></tr>';
+      const qc = data && data.qc;
+      const m = qc ? computeMetrics(data) : {};
+      const warn = qc && (!qc.fit_for_analysis || Object.values(m).some(x => !x.ok && !x.na));
+      const verdict = !qc ? '<span class="verdict">AWAITING SCAN</span>'
+        : warn ? '<span class="verdict warn">REVIEW</span>' : '<span class="verdict pass">PASS</span>';
+      const rows = QC_ROWS.map(([key, name, rule]) => {
+        const c = m[key];
+        const r = (c && c.rule) || rule;
+        const tag = c ? `<span class="qtag ${c.na ? "" : c.ok ? "ok" : "warn"}">${c.tag}</span>` : '<span class="qtag">--</span>';
+        return `<tr><th>${name}<small>${escapeHtml(r)}</small></th><td class="v"><span class="val ${c && c.wrap ? "wrap" : ""}">${c ? escapeHtml(c.val) : "--"}</span>${tag}</td></tr>`;
+      }).join("");
+      const ys = (data && data.intensity) || [];
+      const maxY = ys.length ? Math.max(...ys) : 1;
+      const peaks = qc ? (qc.top_peaks || []).slice(0, 5) : [];
+      const peakRows = peaks.map((p, i) => `<tr><td>${String(i + 1).padStart(2, "0")}</td><td>${Number(p.two_theta).toFixed(3)}°</td><td>${Number(p.d_angstrom).toFixed(4)}</td><td>${Math.round((100 * p.counts) / maxY)}</td></tr>`).join("");
+      const src = data ? viewSources().find(s => s.path === selectedSourcePath) : null;
       box.innerHTML = `
-        <div>
-          <div class="qc-k">Autonomous QC</div>
-          <div class="qc-verdict ${ok ? "" : "warn"}"><span class="badge">${ok ? "✓" : "!"}</span>${ok ? "Fit for analysis" : "Needs review"}</div>
-          <div class="qc-rec">${escapeHtml(qc.recommendation)}</div>
-        </div>
-        <div class="qc-metrics">
-          <div><div class="qc-k">SNR</div><div class="v">${escapeHtml(qc.snr_estimate)}</div></div>
-          <div><div class="qc-k">Max counts</div><div class="v">${escapeHtml(qc.max_counts)}</div></div>
-        </div>
-        <div>
-          <div class="qc-k">Major peaks</div>
-          <table class="peak-table">${rows}</table>
-        </div>
+        <div class="qc-top"><span class="eyebrow">Autonomous QC</span>${verdict}</div>
+        <div class="qc-scan">${data ? escapeHtml(src ? src.name : data.name) : "Select a scan in the library"}</div>
+        <table class="qc-spec">${rows}</table>
+        ${qc
+          ? `<div class="qc-rec">${escapeHtml(qc.recommendation || "")}</div>
+             ${peakRows ? `<table class="peak-table"><tr><th>#</th><th>2θ</th><th>d (Å)</th><th>I rel</th></tr>${peakRows}</table>` : ""}
+             <div class="qc-note">Phase candidate is a quick match against a small built-in line set. Confirm with HighScore Search &amp; Match before reporting.</div>`
+          : '<div class="qc-empty">Metrics appear when a scan is selected.</div>'}
       `;
+    }
+
+    /* ================= Dark-room plot ================= */
+    function plotFrame(canvas, data) {
+      const rect = canvas.getBoundingClientRect();
+      const cssW = Math.max(320, Math.round(rect.width || 760));
+      const cssH = Math.max(240, Math.round(rect.height || 360));
+      const xs = (data && data.two_theta) || [];
+      const minX = xs.length ? xs[0] : 10, maxX = xs.length ? xs[xs.length - 1] : 80;
+      const pw = cssW - PLOT_PAD.l - PLOT_PAD.r, ph = cssH - PLOT_PAD.t - PLOT_PAD.b;
+      return { cssW, cssH, minX, maxX, pw, ph, toPxX: x => PLOT_PAD.l + ((x - minX) / (maxX - minX || 1)) * pw };
     }
 
     function drawPlot(data, hoverIdx = -1) {
       const canvas = document.getElementById("xrdCanvas");
-      const rect = canvas.getBoundingClientRect();
-      const cssW = Math.max(320, Math.round(rect.width || 760));
-      const cssH = 300;
+      const F = plotFrame(canvas, data);
+      const { cssW, cssH, minX, maxX, pw, ph, toPxX } = F;
       const dpr = window.devicePixelRatio || 1;
       if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
         canvas.width = Math.round(cssW * dpr);
         canvas.height = Math.round(cssH * dpr);
       }
-
       const ctx = canvas.getContext("2d");
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cssW, cssH);
 
-      const xs = data.two_theta || [];
-      const ys = data.intensity || [];
-      if (!xs.length) return;
-
       const C = {
-        grid: "#e9edf4", axis: "#b6c1d2", tick: "#4c5873", title: "#1f2c48",
-        trace: "#2456e8", fillTop: "rgba(36, 86, 232, 0.16)", fillBot: "rgba(36, 86, 232, 0)",
-        gold: "#f59f00", goldInk: "#c25e00", cross: "rgba(10, 20, 40, 0.35)",
-        tipBg: "#0f1f45", tipInk: "#ffffff",
+        grid: "rgba(255, 255, 255, 0.06)", axis: "rgba(255, 255, 255, 0.28)", minor: "rgba(255, 255, 255, 0.16)",
+        tick: "#8b909a", title: "#a9adb6",
+        trace: "#6cb8a6", fillTop: "rgba(108, 184, 166, 0.14)", fillBot: "rgba(108, 184, 166, 0)",
+        peak: "#e06a4f", peakInk: "#eba393", cross: "rgba(255, 255, 255, 0.3)",
+        tipBg: "#f1f0eb", tipInk: "#141518", empty: "#7d828c",
       };
+      const pad = PLOT_PAD;
+      const xs = (data && data.two_theta) || [];
+      const ys = (data && data.intensity) || [];
+      const empty = !xs.length;
+      const maxY = empty ? 1 : Math.max(...ys) || 1;
+      const top = 118;  // % headroom for peak labels
+      const toPxY = rel => pad.t + ph - (rel / top) * ph;
 
-      const pad = { l: PLOT_PAD_L, r: PLOT_PAD_R, t: 36, b: 48 };
-      const pw = cssW - pad.l - pad.r;
-      const ph = cssH - pad.t - pad.b;
-
-      const minX = xs[0], maxX = xs[xs.length - 1];
-      let minY = Math.min(...ys), maxY = Math.max(...ys);
-      if (maxY <= minY) maxY = minY + 1;
-      const yHeadroom = maxY + (maxY - minY) * 0.16;
-
-      const toPxX = x => pad.l + ((x - minX) / (maxX - minX || 1)) * pw;
-      const toPxY = y => pad.t + ph - ((y - minY) / (yHeadroom - minY || 1)) * ph;
-
-      // Horizontal hairlines only
-      ctx.save();
-      ctx.strokeStyle = C.grid;
+      // Horizontal reference lines + relative-intensity ticks
       ctx.lineWidth = 1;
-      ctx.font = `13.5px ${FONT}`;
+      ctx.font = `10.5px ${MONO}`;
       ctx.fillStyle = C.tick;
-      for (let i = 0; i <= 4; i++) {
-        const gy = Math.round(pad.t + (ph * i) / 4) + 0.5;
-        if (i < 4) { ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(cssW - pad.r, gy); ctx.stroke(); }
-        const val = yHeadroom - ((yHeadroom - minY) * i) / 4;
-        ctx.textAlign = "right";
-        ctx.fillText(Math.round(val).toLocaleString("en-US"), pad.l - 14, gy + 4);
+      ctx.textAlign = "right";
+      for (let v = 0; v <= 100; v += 20) {
+        const gy = Math.round(toPxY(v)) + 0.5;
+        if (v > 0) { ctx.strokeStyle = C.grid; ctx.beginPath(); ctx.moveTo(pad.l, gy); ctx.lineTo(cssW - pad.r, gy); ctx.stroke(); }
+        ctx.strokeStyle = C.axis;
+        ctx.beginPath(); ctx.moveTo(pad.l - 4, gy); ctx.lineTo(pad.l, gy); ctx.stroke();
+        ctx.fillText(String(v), pad.l - 8, gy + 3.5);
       }
-      const span = maxX - minX;
-      const tickStep = span > 60 ? 10 : span > 25 ? 5 : 2;
-      ctx.strokeStyle = C.axis;
-      for (let t = Math.ceil(minX / tickStep) * tickStep; t <= maxX; t += tickStep) {
-        const gx = Math.round(toPxX(t)) + 0.5;
-        ctx.beginPath(); ctx.moveTo(gx, pad.t + ph); ctx.lineTo(gx, pad.t + ph + 5); ctx.stroke();
-        ctx.textAlign = "center";
-        ctx.fillText(`${t}°`, gx, pad.t + ph + 21);
-      }
-      ctx.restore();
 
-      // Baseline
+      // 2θ: major ticks every 10°, minor every 2°
+      const span = maxX - minX;
+      const major = span > 30 ? 10 : 5, minor = span > 30 ? 2 : 1;
+      ctx.textAlign = "center";
+      for (let t = Math.ceil(minX / minor) * minor; t <= maxX + 1e-9; t += minor) {
+        const gx = Math.round(toPxX(t)) + 0.5;
+        const isMajor = Math.abs(t / major - Math.round(t / major)) < 1e-6;
+        if (isMajor) { ctx.strokeStyle = C.grid; ctx.beginPath(); ctx.moveTo(gx, pad.t); ctx.lineTo(gx, pad.t + ph); ctx.stroke(); }
+        ctx.strokeStyle = isMajor ? C.axis : C.minor;
+        ctx.beginPath(); ctx.moveTo(gx, pad.t + ph); ctx.lineTo(gx, pad.t + ph + (isMajor ? 6 : 3)); ctx.stroke();
+        if (isMajor) ctx.fillText(`${Math.round(t)}°`, gx, pad.t + ph + 19);
+      }
+
+      // Axes
       ctx.strokeStyle = C.axis;
-      ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(pad.l, pad.t + ph + 0.5);
+      ctx.moveTo(pad.l + 0.5, pad.t - 6);
+      ctx.lineTo(pad.l + 0.5, pad.t + ph + 0.5);
       ctx.lineTo(cssW - pad.r, pad.t + ph + 0.5);
       ctx.stroke();
-
-      // Axis titles
       ctx.fillStyle = C.title;
-      ctx.font = `13.5px ${FONT}`;
+      ctx.font = `11px ${MONO}`;
       ctx.textAlign = "center";
-      ctx.fillText("2θ  (degrees)", pad.l + pw / 2, cssH - 4);
+      ctx.fillText("2θ (°)", pad.l + pw / 2, cssH - 8);
       ctx.save();
-      ctx.translate(14, pad.t + ph / 2);
+      ctx.translate(15, pad.t + ph / 2);
       ctx.rotate(-Math.PI / 2);
-      ctx.fillText("Intensity  (counts)", 0, 0);
+      ctx.fillText("Intensity (a.u.)", 0, 0);
       ctx.restore();
 
-      // Area
-      const areaGrad = ctx.createLinearGradient(0, pad.t, 0, pad.t + ph);
-      areaGrad.addColorStop(0, C.fillTop);
-      areaGrad.addColorStop(1, C.fillBot);
-      ctx.fillStyle = areaGrad;
+      if (empty) {
+        ctx.fillStyle = C.empty;
+        ctx.font = `13px ${SANS}`;
+        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(255, 255, 255, 0.32)";
+        ctx.font = `12px ${MONO}`;
+        ctx.fillText("Select a scan from Scan library to inspect pattern", pad.l + pw / 2, pad.t + ph / 2);
+        return;
+      }
+
+      const rel = y => (100 * y) / maxY;
+      // Fill + trace
+      const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + ph);
+      grad.addColorStop(0, C.fillTop);
+      grad.addColorStop(1, C.fillBot);
+      ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.moveTo(toPxX(xs[0]), pad.t + ph);
-      for (let i = 0; i < xs.length; i++) ctx.lineTo(toPxX(xs[i]), toPxY(ys[i]));
+      for (let i = 0; i < xs.length; i++) ctx.lineTo(toPxX(xs[i]), toPxY(rel(ys[i])));
       ctx.lineTo(toPxX(xs[xs.length - 1]), pad.t + ph);
       ctx.closePath();
       ctx.fill();
-
-      // Trace
       ctx.strokeStyle = C.trace;
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.25;
       ctx.lineJoin = "round";
       ctx.beginPath();
       for (let i = 0; i < xs.length; i++) {
-        const px = toPxX(xs[i]);
-        const py = toPxY(ys[i]);
-        if (i === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+        const px = toPxX(xs[i]), py = toPxY(rel(ys[i]));
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       }
       ctx.stroke();
 
-      // Peaks: gold diamond + label
-      const topPeaks = (data.qc && data.qc.top_peaks) ? data.qc.top_peaks.slice(0, 6) : [];
-      const placedX = [];
+      // Top 5 peaks: vermilion diamond + 2θ (hkl) readout
+      const peaks = (data.qc && data.qc.top_peaks) ? data.qc.top_peaks.slice(0, 5) : [];
+      const phase = (phaseCandidate(data, data.qc.top_peaks || [], data.ka1 || KA1) || {}).phase;
+      const hklOf = tth => {
+        if (!phase) return "";
+        let bestI = -1, bestD = 0.1;
+        phase.d.forEach((d, i) => { const t = tthOf(d, data.ka1 || KA1); if (t != null && Math.abs(t - tth) <= bestD) { bestD = Math.abs(t - tth); bestI = i; } });
+        return bestI >= 0 ? ` (${phase.hkl[bestI]})` : "";
+      };
+      const labelled = [];
+      ctx.font = `10.5px ${MONO}`;
       ctx.textAlign = "center";
-      for (const pk of topPeaks) {
+      for (const pk of [...peaks].sort((a, b) => b.counts - a.counts)) {
         const px = toPxX(pk.two_theta);
-        const py = toPxY(pk.counts);
-        if (px < pad.l + 16 || px > cssW - pad.r - 16) continue;
-        if (placedX.some(ox => Math.abs(ox - px) < 50)) continue;
-        placedX.push(px);
-
-        const dy = Math.max(pad.t - 10, py - 12);
-        ctx.fillStyle = C.gold;
+        const dy = Math.max(pad.t - 8, toPxY(rel(pk.counts)) - 10);
+        ctx.fillStyle = C.peak;
         ctx.beginPath();
         ctx.moveTo(px, dy - 4); ctx.lineTo(px + 4, dy); ctx.lineTo(px, dy + 4); ctx.lineTo(px - 4, dy);
         ctx.closePath();
         ctx.fill();
-        ctx.fillStyle = C.goldInk;
-        ctx.font = `13px ${FONT}`;
-        ctx.fillText(`${pk.two_theta.toFixed(2)}°`, px, dy - 10);
+        let ly = dy - 9;
+        while (labelled.some(o => Math.abs(o.x - px) < 78 && Math.abs(o.y - ly) < 12)) ly -= 12;
+        labelled.push({ x: px, y: ly });
+        ctx.fillStyle = C.peakInk;
+        ctx.fillText(`${pk.two_theta.toFixed(2)}°${hklOf(pk.two_theta)}`, Math.min(cssW - pad.r - 40, Math.max(pad.l + 40, px)), Math.max(11, ly));
       }
 
       // Hover
       if (hoverIdx >= 0 && hoverIdx < xs.length) {
-        const tth = xs[hoverIdx];
-        const cnt = ys[hoverIdx];
-        const px = toPxX(tth);
-        const py = toPxY(cnt);
+        const tth = xs[hoverIdx], cnt = ys[hoverIdx];
+        const px = toPxX(tth), py = toPxY(rel(cnt));
         const sinT = Math.sin((tth / 2) * Math.PI / 180);
         const dVal = sinT > 1e-6 ? (data.ka1 / (2 * sinT)).toFixed(4) : "-";
-
         ctx.strokeStyle = C.cross;
         ctx.lineWidth = 1;
         ctx.setLineDash([3, 4]);
-        ctx.beginPath();
-        ctx.moveTo(px, pad.t);
-        ctx.lineTo(px, pad.t + ph);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(px, pad.t - 6); ctx.lineTo(px, pad.t + ph); ctx.stroke();
         ctx.setLineDash([]);
-
-        ctx.fillStyle = "#ffffff";
+        ctx.fillStyle = "#131519";
         ctx.strokeStyle = C.trace;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.arc(px, py, 4.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        const tipText = `2θ ${tth.toFixed(3)}°   ·   ${cnt.toFixed(0)} cts   ·   d ${dVal} Å`;
-        ctx.font = `13.5px ${FONT}`;
-        const boxW = ctx.measureText(tipText).width + 26;
-        const boxH = 30;
-        const bx = Math.min(cssW - pad.r - boxW, Math.max(pad.l, px - boxW / 2));
-        const by = pad.t - 30;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        const tip = `2θ ${tth.toFixed(3)}°  d ${dVal} Å  I ${rel(cnt).toFixed(1)}%`;
+        ctx.font = `11px ${MONO}`;
+        const w = ctx.measureText(tip).width + 18;
+        const bx = Math.min(cssW - pad.r - w, Math.max(pad.l + 4, px + 10));
+        const by = Math.max(4, Math.min(pad.t + ph - 26, py - 30));
         ctx.fillStyle = C.tipBg;
-        ctx.beginPath();
-        ctx.roundRect(bx, Math.max(2, by), boxW, boxH, 15);
-        ctx.fill();
+        ctx.beginPath(); ctx.roundRect(bx, by, w, 22, 3); ctx.fill();
         ctx.fillStyle = C.tipInk;
         ctx.textAlign = "left";
-        ctx.fillText(tipText, bx + 13, Math.max(2, by) + 19.5);
+        ctx.fillText(tip, bx + 9, by + 15);
       }
     }
 
     document.getElementById("xrdCanvas").addEventListener("mousemove", evt => {
       if (!currentPreview || !currentPreview.two_theta.length) return;
       const canvas = evt.target;
-      const rect = canvas.getBoundingClientRect();
-      const cssW = Math.max(320, Math.round(rect.width || 760));
-      const relX = evt.clientX - rect.left;
-      const padL = PLOT_PAD_L, padR = PLOT_PAD_R;
-      const pw = cssW - padL - padR;
+      const F = plotFrame(canvas, currentPreview);
+      const relX = evt.clientX - canvas.getBoundingClientRect().left;
+      const frac = Math.min(1, Math.max(0, (relX - PLOT_PAD.l) / (F.pw || 1)));
       const xs = currentPreview.two_theta;
-      const frac = Math.min(1, Math.max(0, (relX - padL) / (pw || 1)));
-      const targetX = xs[0] + frac * (xs[xs.length - 1] - xs[0]);
-
-      let lo = 0, hi = xs.length - 1;
-      while (lo < hi) {
-        const mid = (lo + hi) >> 1;
-        if (xs[mid] < targetX) lo = mid + 1;
-        else hi = mid;
-      }
-      const best = (lo > 0 && Math.abs(xs[lo - 1] - targetX) < Math.abs(xs[lo] - targetX)) ? lo - 1 : lo;
+      const best = nearestIndex(xs, F.minX + frac * (F.maxX - F.minX));
       const tth = xs[best];
       const cnt = currentPreview.intensity[best];
+      const maxY = Math.max(...currentPreview.intensity) || 1;
       const sinT = Math.sin((tth / 2) * Math.PI / 180);
       const dVal = sinT > 1e-6 ? (currentPreview.ka1 / (2 * sinT)).toFixed(4) : "-";
       document.getElementById("hoverReadout").textContent =
-        `2θ = ${tth.toFixed(3)}°   ·   Intensity = ${cnt.toFixed(1)} counts   ·   d = ${dVal} Å`;
+        `2θ = ${tth.toFixed(3)}°   ·   d = ${dVal} Å   ·   I = ${((100 * cnt) / maxY).toFixed(1)} %  (${Math.round(cnt).toLocaleString("en-US")} counts)`;
       drawPlot(currentPreview, best);
     });
 
-    document.getElementById("xrdCanvas").addEventListener("mouseleave", () => {
-      if (currentPreview) drawPlot(currentPreview, -1);
-    });
+    document.getElementById("xrdCanvas").addEventListener("mouseleave", () => drawPlot(currentPreview, -1));
+    window.addEventListener("resize", () => drawPlot(currentPreview, -1));
 
-    window.addEventListener("resize", () => {
-      if (currentPreview) drawPlot(currentPreview, -1);
-    });
+    // First paint: show the built-in demo at once, before the bridge (or Pyodide) answers.
+    renderFiles();
+    updateRunSummary();
+    if (demoEnabled()) previewScan(demoSources()[0].path); else showPreview(null);
+    if (document.fonts) document.fonts.ready.then(() => drawPlot(currentPreview, -1));
 
     if (window.browserBridge) window.browserBridge.configure();
     else setInterval(refreshState, 3000);
