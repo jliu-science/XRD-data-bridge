@@ -69,6 +69,9 @@
     .btn.link.muted { color: var(--muted); }
     .btn.link.gold { color: var(--prussian); }
     .btn.link:disabled { color: var(--faint); text-decoration: none; }
+    .btn.link.strong { color: var(--ink); font-weight: 600; }
+    .btn.link.done { color: var(--muted); }
+    .btn.link.done .tick { color: var(--jade, #2f7d6b); font-weight: 700; }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .linkbtn { background: none; border: 0; padding: 0; color: var(--prussian); font-size: 12.5px; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(44,74,110,.35); text-underline-offset: 3px; }
     .linkbtn:hover { text-decoration-color: var(--prussian); }
@@ -1142,9 +1145,11 @@
         const hsBtn = f.xrdml_exists && !window.browserBridge
           ? `<button class="btn link gold" onclick='event.stopPropagation(); openInHighScore(${escapeHtml(JSON.stringify(f.xrdml_path))})'>HighScore ↗</button>`
           : "";
-        const exportBtn = f.demo
-          ? `<button class="btn link" disabled title="Demo preview: use Load demo batch to write real files">Export</button>`
-          : `<button class="btn link" onclick='event.stopPropagation(); convertOne(${p})'>Export</button>`;
+        const outs = Object.values(f.outputs || {});
+        const done = f.ready ?? (outs.length > 0 && outs.every(o => o.exists));
+        const convertBtn = done
+          ? `<button class="btn link done" title="All outputs exist. Click to convert this scan again." onclick='event.stopPropagation(); convertOne(${p})'><span class="tick">✓</span> Re-convert</button>`
+          : `<button class="btn link strong" title="Convert only this scan" onclick='event.stopPropagation(); convertOne(${p})'>Convert</button>`;
 
         return `
           <div class="lib-row ${isActive ? "active" : ""}" onclick='previewScan(${p})'>
@@ -1159,7 +1164,7 @@
             <span class="row-actions">
               ${h5Btn}
               <button class="btn link" onclick='event.stopPropagation(); previewScan(${p}); navTo("pattern")'>Inspect</button>
-              ${exportBtn}
+              ${convertBtn}
               ${hsBtn}
             </span>
           </div>
@@ -1349,6 +1354,15 @@
     }
 
     async function convertOne(path) {
+      if (path.startsWith("demo:")) {  // demo rows live in memory only: mark them converted, write nothing
+        const row = demoSources().find(r => r.path === path);
+        if (!row) return;
+        Object.values(row.outputs).forEach(o => { o.exists = true; });
+        row.ready = true;
+        if (currentState) applyState(currentState); else { renderFiles(); updatePipeline(); }
+        showToast(`Demo: converted ${row.name} to ${Object.keys(row.outputs).map(f => "." + f).join(" + ")} (in memory, no files written)`);
+        return;
+      }
       try {
         const res = await api("/api/convert-one", { method: "POST", body: JSON.stringify({ path }) });
         applyState(res.state);
@@ -1420,7 +1434,7 @@
         if (selectedSourcePath !== path) return;
         currentPreview = data;
         document.getElementById("xrdmlPreviewPre").textContent =
-          data.xrdml_preview || "This scan has not been converted to .xrdml yet. Click Export to generate its XRDML v1.3 file.";
+          data.xrdml_preview || "This scan has not been converted to .xrdml yet. Click Convert in the Scan library to generate its XRDML v1.3 file.";
         showPreview(data);
       } catch (e) {
         showToast("Preview failed: " + e.message);
