@@ -1,6 +1,6 @@
 # Content licence (CC BY 4.0)
 
-© 2026 Jie.
+© Copyright 2026 Jliu.
 
 The **code** in this repository is licensed under the [MIT License](LICENSE).
 
@@ -11,7 +11,7 @@ link to the licence and indicate if changes were made.
 
 Suggested attribution:
 
-> XRD Data Bridge by Jie, https://github.com/jliu-science/XRD-data-bridge, licensed under CC BY 4.0.
+> XRD Data Bridge by Jliu, https://github.com/jliu-science/XRD-data-bridge, licensed under CC BY 4.0.
 
 ## Not covered
 

@@ -58,7 +58,7 @@ python ../tools/make_release.py 1.0.0        # Windows zip (needs ./python porta
 
 ## License
 
-Code: [MIT](LICENSE) © 2026 Jie. Documentation texts and screenshots: [CC BY 4.0](CONTENT-LICENSE.md).
+Code: [MIT](LICENSE) © Copyright 2026 Jliu. Documentation texts and screenshots: [CC BY 4.0](CONTENT-LICENSE.md).
 Bundled third-party components keep their own licenses (Python: PSF; NumPy and h5py: BSD-3-Clause); their license files are included in the release zip.
 
 Anton Paar, XRDynamic, Malvern Panalytical, HighScore, Bruker, Rigaku and ICDD are trademarks of their respective owners. This project is independent and not affiliated with or endorsed by them.
