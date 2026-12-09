@@ -272,7 +272,13 @@
 
     pre { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; overflow: auto; max-height: 380px; font-family: var(--mono); font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
 
-    footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    footer { display: flex; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    footer .cite { flex: 1 0 100%; margin: 0 0 4px; line-height: 1.6; color: var(--muted); }
+    footer .cite i { font-style: italic; }
+    footer .cite a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 2px; overflow-wrap: anywhere; }
+    footer .cite a:hover { color: var(--jade); }
+    .cite-copy { margin-left: 6px; padding: 1px 8px; font: 500 11px/1.6 var(--mono); color: var(--ink-2); background: var(--sheet); border: 1px solid var(--line-strong); border-radius: 999px; cursor: pointer; vertical-align: 1px; }
+    .cite-copy:hover { color: var(--ink); border-color: var(--ink-2); }
 
     /* ---------- Dialogs ---------- */
     dialog { background: var(--sheet); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--r-box); padding: 0; max-width: 760px; width: 92vw; box-shadow: 0 24px 60px rgba(20,21,24,.18); }
@@ -574,6 +580,7 @@
     </section>
 
     <footer>
+      <p class="cite">Cite: <span id="cite-text">Liu, J. (2026). <i>XRD Data Bridge</i> [Software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25011483" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25011483</a></span><button type="button" class="cite-copy" id="citeCopy">Copy</button></p>
       <span>XRD Data Bridge · local XRD format converter</span>
       <span class="tabular">XRDML v1.3 · non-destructive conversion</span>
     </footer>
@@ -1688,6 +1695,16 @@
     if (window.browserBridge) window.browserBridge.configure();
     else setInterval(refreshState, 3000);
     refreshState();
+  </script>
+  <script>
+    (function () {
+      var b = document.getElementById('citeCopy');
+      if (!b) return;
+      b.addEventListener('click', function () {
+        var t = document.getElementById('cite-text').textContent.replace(/\s+/g, ' ').trim();
+        if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }, function () {});
+      });
+    })();
   </script>
 </body>
 </html>
