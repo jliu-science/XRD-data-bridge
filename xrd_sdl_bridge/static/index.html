@@ -52,6 +52,9 @@
     .navlinks a.nav-disabled { color: var(--faint); cursor: not-allowed; }
     .nav-actions { display: flex; gap: 8px; margin-left: auto; flex-shrink: 0; }
     .nav-actions .btn { height: 30px; padding: 0 12px; font-size: 12.5px; }
+    /* suite drawer (online site only: suite-drawer.js is added by tools/build_web.py) */
+    .topnav .sd-trigger { margin-left: -20px; }
+    .topnav .sd-inner { padding-left: 28px; padding-right: 28px; }
 
     /* ---------- Buttons ---------- */
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 14px; background: var(--sheet); border: 1px solid var(--line-strong); border-radius: var(--r); font-size: 13px; font-weight: 500; color: var(--ink); cursor: pointer; white-space: nowrap; }
@@ -327,6 +330,8 @@
       .brand-tag { display: none; }
       .navlinks { order: 3; flex-basis: 100%; height: 38px; gap: 20px; overflow-x: auto; }
       .nav-actions { margin-left: auto; }
+      .topnav .sd-trigger { margin-left: -6px; }
+      .topnav .sd-inner { padding-left: 16px; padding-right: 16px; }
       .strip-inner { grid-template-columns: repeat(2, 1fr); }
       .stat:nth-child(3) { border-left: 0; padding-left: 0; }
       .stat:nth-child(n+3) { border-top: 1px solid #2c2f37; padding-top: 8px; margin-top: 6px; }
@@ -340,6 +345,11 @@
       .section-head { flex-wrap: wrap; }
       #xrdCanvas { height: 300px; }
       .readout { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .topnav-inner:has(.sd-trigger) .brand-name { font-size: 18px; }
+      .topnav-inner:has(.sd-trigger) .nav-actions { gap: 6px; }
+      .topnav-inner:has(.sd-trigger) .nav-actions .btn { padding: 0 9px; font-size: 12px; }
     }
   </style>
 </head>

@@ -34,6 +34,8 @@ def build() -> Path:
     )
     # Page-view count (GoatCounter, cookieless); added to the online site only, not the desktop app.
     html = html.replace("</head>", '  <script data-goatcounter="https://jliu-science.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n</head>', 1)
+    # Suite drawer (shared I-IV switcher of the four companion sites); online site only, like the count above.
+    html = html.replace("</head>", '  <script src="suite-drawer.js?v=5" defer></script>\n</head>', 1)
     (SITE / "index.html").write_text(html, encoding="utf-8")
     (SITE / ".nojekyll").write_text("", encoding="utf-8")
     return SITE
