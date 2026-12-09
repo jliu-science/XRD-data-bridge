@@ -1,5 +1,7 @@
 # XRD Data Bridge
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011483.svg)](https://doi.org/10.5281/zenodo.25011483)
+
 **Lossless powder-XRD format converter for self-driving labs.**
 
 [**Online converter →**](https://jliu-science.github.io/XRD-data-bridge/)

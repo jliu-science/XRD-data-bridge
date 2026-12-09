@@ -7,6 +7,7 @@ authors:
   - family-names: Liu
     given-names: Jie
     orcid: "https://orcid.org/0000-0002-1301-057X"
+doi: "10.5281/zenodo.25011483"
 repository-code: "https://github.com/jliu-science/xrd-data-bridge"
 url: "https://jliu-science.github.io/XRD-data-bridge/"
 license: MIT
