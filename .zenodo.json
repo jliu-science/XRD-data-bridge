@@ -1,0 +1,21 @@
+{
+  "title": "XRD Data Bridge",
+  "description": "Lossless powder-XRD format converter (.xrdml, .xy, .asc, .dat, .hdf5, .raw) with wavelength re-mapping and an in-browser online converter, for self-driving labs.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Liu, Jie",
+      "orcid": "0000-0002-1301-057X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "powder X-ray diffraction",
+    "XRD",
+    "file format conversion",
+    "self-driving labs",
+    "xrdml"
+  ],
+  "notes": "Code is released under the MIT License; text, figures and other content under CC BY 4.0 (see CONTENT-LICENSE.md), with the exclusions listed there."
+}

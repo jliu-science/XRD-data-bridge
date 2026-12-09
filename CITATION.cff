@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "XRD Data Bridge"
+abstract: "Lossless powder-XRD format converter (.xrdml, .xy, .asc, .dat, .hdf5, .raw) with wavelength re-mapping and an in-browser online converter, for self-driving labs."
+authors:
+  - family-names: Liu
+    given-names: Jie
+    orcid: "https://orcid.org/0000-0002-1301-057X"
+repository-code: "https://github.com/jliu-science/xrd-data-bridge"
+url: "https://jliu-science.github.io/XRD-data-bridge/"
+license: MIT
+keywords:
+  - powder X-ray diffraction
+  - XRD
+  - file format conversion
+  - self-driving labs
+  - xrdml
