@@ -423,6 +423,8 @@ class FolderBridgeManager:
 
         for scan in scans:
             out_scan = convert_wavelength(scan, cfg.anode, target_anode) if target_anode else scan
+            if target_anode:
+                self._append_log("REMAP", f"{src.name}: {out_scan.metadata['WavelengthConversion']}")
             out_anode = target_anode or cfg.anode
             files: dict[str, str] = {}
             skipped: list[dict[str, str]] = []

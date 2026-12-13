@@ -17,6 +17,7 @@ if str(BRIDGE_ROOT) not in sys.path:
 
 from converter import (  # noqa: E402
     ANODE_WAVELENGTHS,
+    ScanData,
     convert_wavelength,
     read_scan_file,
     write_asc_file,
@@ -88,6 +89,36 @@ class TestFormats(unittest.TestCase):
         self.assertAlmostEqual(float(back.two_theta[np.argmax(back.intensity)]), peak_cu, delta=0.05)
         mo = convert_wavelength(si, "Cu", "Mo")  # shorter wavelength compresses the pattern
         self.assertLess(mo.two_theta[-1], si.two_theta[-1])
+
+    def test_wavelength_uses_measured_source_unless_anode_overridden(self) -> None:
+        angles = np.array([5., 10., 15., 20., 25.])
+        measured = 1.5400
+        scan = ScanData("sample", "sample.xy", "xy", angles, np.arange(5.),
+                        anode="Cu", wavelength_ka1=measured)
+        co = convert_wavelength(scan, "Cu", "Co")
+        expected = 2 * np.degrees(np.arcsin(
+            ANODE_WAVELENGTHS["Co"]["kAlpha1"] / measured
+            * np.sin(np.radians(angles / 2))))
+        np.testing.assert_allclose(co.two_theta, expected, rtol=0, atol=1e-12)
+
+        # Selecting a different source anode is an explicit override of the scan metadata.
+        overridden = convert_wavelength(scan, "Mo", "Co")
+        expected_override = 2 * np.degrees(np.arcsin(
+            ANODE_WAVELENGTHS["Co"]["kAlpha1"] / ANODE_WAVELENGTHS["Mo"]["kAlpha1"]
+            * np.sin(np.radians(angles / 2))))
+        np.testing.assert_allclose(overridden.two_theta, expected_override, rtol=0, atol=1e-12)
+
+    def test_wavelength_keeps_valid_angle_endpoints(self) -> None:
+        angles = np.array([0., 10., 20., 30., 40., 180.])
+        scan = ScanData("sample", "sample.xy", "xy", angles, np.arange(6.), anode="Cu")
+        same = convert_wavelength(scan, "Cu", "Cu")
+        np.testing.assert_allclose(same.two_theta, angles, rtol=0, atol=1e-12)
+        np.testing.assert_array_equal(same.intensity, scan.intensity)
+        self.assertEqual(same.metadata["WavelengthDroppedPoints"], 0)
+
+        shorter = convert_wavelength(scan, "Cu", "Mo")
+        self.assertEqual(shorter.two_theta[0], 0.)
+        self.assertEqual(shorter.metadata["WavelengthDroppedPoints"], 0)
 
     def test_manager_xrdml_input_targets_and_safety(self) -> None:
         raw = self.tmp / "raw"

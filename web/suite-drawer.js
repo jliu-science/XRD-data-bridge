@@ -17,7 +17,7 @@
     { comingSoon: false, n: 'IV',  title: 'XRD Data Bridge', sub: 'Self-driving lab conversion & autonomous QC',
       url: 'https://jliu-science.github.io/XRD-data-bridge/', art: 'peaks' },
   ];
-  const SUITE = 'J. Liu · Crystallography & Diffraction Suite';
+  const SUITE = 'jie · Crystallography & Diffraction Suite';
 
   const ART = {
     ewald: `<circle cx="100" cy="39" r="29" fill="none" stroke="#e5b567" stroke-opacity=".85"/>

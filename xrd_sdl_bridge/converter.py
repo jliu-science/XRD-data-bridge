@@ -1039,11 +1039,17 @@ def convert_wavelength(scan: ScanData, source_anode: str, target_anode: str) -> 
     """
     src_key = _normalize_anode(source_anode)
     tgt_key = _normalize_anode(target_anode)
-    lam_src = ANODE_WAVELENGTHS[src_key]["kAlpha1"]
+    # A measured wavelength belongs to the scan's anode.  An explicitly different
+    # source anode overrides that identification and uses its standard wavelength.
+    lam_src = (
+        float(scan.wavelength_ka1)
+        if scan.wavelength_ka1 is not None and _normalize_anode(scan.anode) == src_key
+        else ANODE_WAVELENGTHS[src_key]["kAlpha1"]
+    )
     lam_tgt = ANODE_WAVELENGTHS[tgt_key]["kAlpha1"]
 
     arg = (lam_tgt / lam_src) * np.sin(np.radians(scan.two_theta / 2.0))
-    mask = (arg > 0) & (arg < 1)
+    mask = (arg >= 0) & (arg <= 1)
     if int(mask.sum()) < 5:
         raise ValueError(f"Too few points remain after converting {scan.name} from {src_key} to {tgt_key}")
     new_tt = 2.0 * np.degrees(np.arcsin(arg[mask]))

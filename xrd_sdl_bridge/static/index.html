@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" translate="no" class="notranslate">
 <head>
+  <link rel="icon" href="data:,">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
@@ -362,22 +363,128 @@
       .topnav-inner:has(.sd-trigger) .nav-actions { gap: 6px; }
       .topnav-inner:has(.sd-trigger) .nav-actions .btn { padding: 0 9px; font-size: 12px; }
     }
+      :root{--paper:#f3f6f7;--ink:#142d41;--ink-2:#384f61;--muted:#536b7c;--faint:#597080;--jade:#00786e;--jade-soft:#e1f3ee;--line:#d9e4e8;--line-strong:#b7cbd0;--carbon:#0b1520;--wrap:1600px;--r-box:12px}
+    .wrap{padding-inline:24px}
+    .page{padding-top:18px}
+    .brand-name,.section-head h2,.quick strong{font:600 20px/1.2 var(--sans);letter-spacing:-.035em}
+    .brand-name{color:var(--jade)}
+    .topnav-inner{height:60px}
+    .strip{background:#122739}
+    .strip-inner{padding-block:13px}
+    .stat .k,.stat .v small{color:#c0d1dc}
+    .stat .v{display:flex;align-items:center}
+    #kpiReadyPct{background:#204351;color:#79e3ce;padding:3px 6px;border-radius:5px}
+    .quick,.instruments{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .quick>div{margin-right:auto;display:flex;align-items:center;gap:12px}
+    .quick strong{font-size:24px}
+    #sampleBadge{font:600 11px var(--sans);color:#735116;background:#fff2d7;padding:5px 9px;border-radius:6px}
+    .desk{display:grid;grid-template-columns:minmax(270px,23%) minmax(0,1fr);gap:18px}
+    .desk>*{min-width:0}
+    .desk .section-head{margin:18px 0 10px;min-height:32px}
+    .section-head h2{font-size:18px}
+    .files-pane .section-head{flex-wrap:wrap;gap:6px}
+    .files-pane .aside{flex-wrap:wrap;font-size:11px;gap:7px}
+    .lib-head,.files-pane #folderCountBadge{display:none}
+    .library .lib-tools{display:grid;grid-template-columns:1fr;padding:12px;gap:8px}
+    .lib-tools>*{width:100%!important;min-width:0!important}
+    .library .lib-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:14px 12px}
+    .lib-row .ftype{grid-row:1;grid-column:2}
+    .lib-row .c-size,.lib-row .c-date{display:none}
+    .lib-row .row-actions,.lib-row .status{grid-column:1/-1;display:flex;justify-content:flex-start;flex-wrap:wrap;gap:6px}
+    .lib-row .fname{font-size:13px;overflow-wrap:anywhere;white-space:normal}
+    .lib-row.active{box-shadow:inset 3px 0 var(--jade)}
+    .pattern-grid{grid-template-columns:minmax(0,1fr) minmax(260px,28%);gap:14px}
+    .plot-box{background:radial-gradient(ellipse at 55% 80%,#132d40,#091521);border:1px solid #203647;color:#d5e4ee}
+    .plot-cap{padding:16px 14px 10px;flex-wrap:wrap;color:#bacad7}
+    .legend .pk{background:#c2afff}.legend .ln{background:#52d3bd}
+    .instruments{padding:6px 12px;gap:5px;font-size:12px}
+    .instruments button,.instruments select{font:500 12px var(--sans);color:#dbeef3;background:#173446;border:1px solid #365364;border-radius:7px;padding:6px 9px;min-height:32px;cursor:pointer}
+    .instruments button:hover{background:#19675f}
+    #xrdCanvas{height:clamp(310px,46vh,560px);touch-action:none}
+    .readout{border-color:#294457;padding:12px}.readout-live{color:#8ee2d6;white-space:normal;line-height:1.55}
+    #compareInfo{font-size:12px;line-height:1.4;padding:8px 12px;color:#f5c568}
+    .paperPlot{background:white;border-color:var(--line);color:var(--ink)}
+    .paperPlot :is(.readout-live,#plotTitle,.plot-cap){color:var(--ink)}
+    .paperPlot #compareInfo{color:#955700}
+    .paperPlot .readout{border-color:var(--line)}
+    .expanded{overflow:hidden}
+    .expanded .plot-box{position:fixed;inset:0;z-index:9999;border-radius:0;overflow:auto}
+    .expanded #xrdCanvas{flex:1 1 auto;min-height:200px}
+    .qc{padding:15px;gap:10px}
+    .records{overflow:hidden}
+    @media(min-width:961px) and (max-width:1220px){.pattern-grid{grid-template-columns:1fr}.pipeline{display:none}}
+    @media(max-width:960px){
+      .wrap{padding-inline:14px}.page{padding-top:12px;padding-bottom:90px}
+      .topnav-inner{padding-block:0;flex-wrap:nowrap;gap:12px;height:50px}
+      .topnav .brand-name{font-size:17px}.brand-tag,.pipeline,.strip,.nav-actions{display:none}
+      .topnav{position:static;backdrop-filter:none;transform:none}
+      .topnav .navlinks{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset:auto 0 0;width:100%;z-index:90;background:white;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px}
+      .topnav .navlinks a{text-align:center;display:block;padding:13px 0;font-size:13px;border-radius:8px}
+      .topnav .navlinks a.active{background:var(--jade-soft);color:var(--jade)}
+      .quick>div{width:100%}.quick strong{font-size:19px}.quick{gap:5px}
+      .quick .btn{padding:0 9px;font-size:12px;height:35px}
+      .desk,.pattern-grid{display:block}
+      body:not([data-view=pattern]) .pattern-pane,body:not([data-view=library]) .files-pane,body:not([data-view=convert]) .convert-pane,body:not([data-view=results]) :is(#sec-results,#qcBox,.records),body:not([data-view=results]) footer{display:none}
+      .section-head,.desk .section-head{margin:12px 0 8px;flex-wrap:wrap;gap:6px}
+      .section-head h2{font-size:16px}
+      .plot-cap{padding:12px;gap:6px}
+      #xrdCanvas{height:clamp(250px,43dvh,490px)}
+      .instruments{padding:4px 8px}.instruments button,.instruments select{padding:5px 8px}
+      .tabs-head{display:flex;overflow:auto}.tab-btn{flex:none}
+      .records{margin-top:14px}
+      .expanded .topnav{display:none}
+      #toast{bottom:78px}
+      .convert-pane .nav-actions{display:flex;margin:10px 0}
+    }
+    @media(max-height:510px) and (orientation:landscape) and (max-width:960px){
+      body[data-view=pattern] :is(.topnav-inner>.brand,.sd-trigger,.quick,#sec-pattern,.plot-cap .legend){display:none}
+      body[data-view=pattern] .topnav-inner{height:0}
+      .page{padding-top:3px}.plot-cap{padding:5px 10px}.readout{padding:5px 10px}
+      #xrdCanvas{height:max(240px,calc(100dvh - 165px))}
+      .topnav .navlinks a{padding:7px}
+    }
+
+
+    @media(min-width:961px){.compactOptions{display:none}}
+    .lib-tools{min-width:0}.library .lib-tools>*{max-width:100%;box-sizing:border-box;flex-basis:auto}
+    .library .lib-tools #subfolderFilter{min-width:0!important}
+    .library .lib-tools #fileSearch{min-width:0!important}
+    .plot-box .instruments button{min-width:32px}
+    .records pre,.log-row{overflow-wrap:anywhere;white-space:pre-wrap}
+    .records .tabs-head{height:auto;flex-wrap:wrap}
+    .log-row{grid-template-columns:90px 58px minmax(0,1fr)}
+    @media(max-width:600px){
+      .instruments label{flex:1 0 100%}
+      .instruments button{flex:1}
+      .plot-cap .legend{display:none}
+      .quick strong{font-size:18px}
+      .section-head .aside{font-size:11px}
+      .log-row{display:flex;flex-wrap:wrap}
+    }
+    @media(max-width:960px) and (orientation:landscape){
+      body[data-view=pattern] .readout{font-size:10px}
+      .expanded .plot-cap,.expanded .legend{display:none}
+    }
+    #sec-convert{margin-top:0}
+    .quick{margin-top:24px}
+    @media(max-width:960px){
+      .quick{margin-top:0}
+      body[data-view=convert] .quick,body[data-view=results] .quick{display:none}
+      .convert-pane .compactOptions{margin:16px 0}
+    }
   </style>
 </head>
-<body>
+<body data-view="convert">
   <!-- ================= Top bar ================= -->
   <header class="topnav">
     <div class="wrap topnav-inner">
       <a class="brand" href="#top" onclick="navTo('top'); return false;">
         <span class="brand-name">XRD Data Bridge</span>
-        <span class="brand-tag">Self-driving Lab</span>
+        <span class="brand-tag">Diffraction</span>
       </a>
-      <nav class="navlinks">
-        <a href="#sec-convert" data-nav="convert" class="active" onclick="navTo('convert'); return false;">Conversion</a>
-        <a href="#sec-library" data-nav="library" onclick="navTo('library'); return false;">Scan library</a>
-        <a href="#sec-pattern" data-nav="pattern" onclick="navTo('pattern'); return false;">Pattern</a>
-        <a href="#sec-results" data-nav="results" class="nav-disabled" aria-disabled="true" tabindex="-1" title="Not available yet" onclick="return false;">Results</a>
-      </nav>
+      <nav class="navlinks" aria-label="Workspace">
+<a href="#sec-convert" data-nav="convert" onclick="navTo('convert');return false">Convert</a><a href="#sec-library" data-nav="library" onclick="navTo('library');return false">Files</a><a href="#sec-pattern" data-nav="pattern" onclick="navTo('pattern');return false">Pattern</a><a href="#sec-results" data-nav="results" onclick="navTo('results');return false">Results</a>
+</nav>
       <div class="nav-actions">
         <button class="btn" onclick="openSetupModal()">ICDD Guide</button>
         <button class="btn" onclick="openSettings()">Settings</button>
@@ -406,7 +513,8 @@
   </div>
 
   <main class="wrap page">
-    <!-- ================= Data conversion ================= -->
+
+    <div class="convert-pane">    <!-- ================= Data conversion ================= -->
     <div class="section-head" id="sec-convert">
       <h2>Data conversion</h2>
       <div class="aside">Raw files are never modified</div>
@@ -420,7 +528,7 @@
             <div class="path">
               <input id="inputDir" type="text" placeholder="No folder selected" onchange="saveConfig()" spellcheck="false" />
               <button class="btn primary" onclick="browseFolder('input_dir')">Select folder</button>
-              <button class="btn" onclick="showDemo()" title="Load 3 typical XRD sample scans (kept in memory, nothing is written)">Load demo</button>
+              <button class="btn" onclick="showDemo();navTo('pattern')" title="Load 3 typical XRD sample scans (kept in memory, nothing is written)">Load demo</button>
             </div>
             <div class="line"><button id="pickFilesLink" class="linkbtn" onclick="browseFolder('input_files')" hidden>or select individual files</button></div>
           </div>
@@ -502,8 +610,16 @@
       </aside>
     </section>
 
-    <!-- ================= Library ================= -->
-    <div class="section-head" id="sec-library">
+<div class="nav-actions compactOptions"><button class="btn" onclick="openSetupModal()">ICDD Guide</button><button class="btn" onclick="openSettings()">Settings</button></div>
+</div>
+    <div class="quick">
+      <div><strong>Pattern workspace</strong> <span id="sampleBadge">No scan</span></div>
+      <button class="btn primary" onclick="browseFolder('input_files')" id="directFiles">Open files</button>
+      <button class="btn" onclick="browseFolder('input_dir')">Open folder</button>
+      <button class="btn" onclick="showDemo();navTo('pattern')">Explore demo</button>
+    </div>
+    <div class="desk">
+      <div class="files-pane">    <div class="section-head" id="sec-library">
       <h2>Scan library</h2>
       <div class="aside">
         <span id="demoTag" class="demo-tag" hidden><i></i>Demo dataset · <button class="linkbtn" onclick="clearDemo()">Clear</button></span>
@@ -530,7 +646,8 @@
       <div id="scanList" class="scan-list"></div>
     </section>
 
-    <!-- ================= Pattern + QC ================= -->
+</div>
+      <div class="pattern-pane">    <!-- ================= Pattern + QC ================= -->
     <div class="section-head" id="sec-pattern">
       <h2>Diffraction pattern</h2>
       <div class="aside"><span id="plotMeta" class="tabular">No scan selected</span></div>
@@ -541,20 +658,28 @@
           <span id="plotTitle">No scan selected</span>
           <span class="legend"><span><i class="ln"></i>Intensity</span><span><i class="pk"></i>Top 5 peaks</span></span>
         </div>
-        <canvas id="xrdCanvas"></canvas>
+        <div class="instruments">
+        <label>Compare λ <select id="compare" aria-label="Compare wavelength"><option value="">Off</option></select></label>
+        <button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button>
+        <button id="resetView">Reset</button><button id="paperMode">Light</button>
+        <button id="expand">Expand</button>
+      </div>
+      <canvas id="xrdCanvas"></canvas><div id="compareInfo" hidden></div>
         <div class="readout">
-          <span id="hoverReadout" class="readout-live">Hover the pattern for 2θ, d-spacing and relative intensity</span>
+          <span id="hoverReadout" class="readout-live">Tap or hover to read 2θ, d and intensity</span>
         </div>
       </div>
       <aside id="qcBox" class="card qc"></aside>
     </div>
 
-    <!-- ================= Results ================= -->
-    <div class="section-head section-disabled" id="sec-results">
-      <h2>Results &amp; records</h2>
-      <div class="aside">Not available yet</div>
+</div>
     </div>
-    <section class="card section-disabled" inert aria-disabled="true" title="Not available yet">
+    <!-- ================= Results ================= -->
+    <div class="section-head" id="sec-results">
+      <h2>Results &amp; records</h2>
+      <div class="aside">Imported reports &amp; conversion history</div>
+    </div>
+    <section class="card records">
       <div class="tabs-head" role="tablist">
         <button class="tab-btn active" data-tab="phases" onclick="switchTab('phases')">ICDD Phase Results <span id="phaseCountBadge" class="tab-count tabular">(0)</span></button>
         <button class="tab-btn" data-tab="logs" onclick="switchTab('logs')">Activity Log <span id="logCountBadge" class="tab-count tabular">(0)</span></button>
@@ -577,7 +702,7 @@
         </div>
       </div>
       <div id="tab-logs" class="tab-pane">
-        <div id="logList" class="log-box"></div>
+        <button class="btn sm" onclick="saveRecord()">Download activity log</button><div id="logList" class="log-box"></div>
       </div>
       <div id="tab-xrdml" class="tab-pane">
         <pre id="xrdmlPreviewPre">Select a converted scan to inspect the generated XRDML v1.3 XML header.</pre>
@@ -585,8 +710,8 @@
     </section>
 
     <footer>
-      <p class="cite">Cite: <span id="cite-text">Liu, J. (2026). <i>XRD Data Bridge</i> [Software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25011483" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25011483</a></span><button type="button" class="cite-copy" id="citeCopy">Copy</button><span class="cite-links"><a class="js-mail" data-u="jliusciencelab" data-d="gmail.com" href="#" title="Questions, feedback or collaboration">Contact</a><span aria-hidden="true">·</span><a href="https://github.com/jliu-science/XRD-data-bridge/issues" target="_blank" rel="noopener">Feedback</a><span aria-hidden="true">·</span><a href="https://orcid.org/0000-0002-1301-057X" target="_blank" rel="noopener" title="ORCID 0000-0002-1301-057X"><svg class="orcid-ic" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#A6CE39"/><text x="12" y="16.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" fill="#fff">iD</text></svg>ORCID</a></span></p>
-      <span>© 2026 J. Liu · XRD Data Bridge · <a href="https://github.com/jliu-science/XRD-data-bridge/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> / <a href="https://github.com/jliu-science/XRD-data-bridge/blob/main/CONTENT-LICENSE.md" target="_blank" rel="noopener">CC BY 4.0</a></span>
+      <p class="cite">Cite: <span id="cite-text">jie (2026). <i>XRD Data Bridge</i> [Software]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25011483" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25011483</a></span><button type="button" class="cite-copy" id="citeCopy">Copy</button><span class="cite-links"><a class="js-mail" data-u="jliusciencelab" data-d="gmail.com" href="#" title="Questions, feedback or collaboration">Contact</a><span aria-hidden="true">·</span><a href="https://github.com/jliu-science/XRD-data-bridge/issues" target="_blank" rel="noopener">Feedback</a><span aria-hidden="true">·</span><a href="https://orcid.org/0000-0002-1301-057X" target="_blank" rel="noopener" title="ORCID 0000-0002-1301-057X"><svg class="orcid-ic" viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#A6CE39"/><text x="12" y="16.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" fill="#fff">iD</text></svg>ORCID</a></span></p>
+      <span>© 2026 jie · XRD Data Bridge · <a href="https://github.com/jliu-science/XRD-data-bridge/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> / <a href="https://github.com/jliu-science/XRD-data-bridge/blob/main/CONTENT-LICENSE.md" target="_blank" rel="noopener">CC BY 4.0</a></span>
       <span class="tabular">XRDML v1.3 · non-destructive conversion</span>
     </footer>
   </main>
@@ -681,6 +806,7 @@
     let currentPreview = null;
     let selectedSourcePath = "";
     let showAllRows = false;
+    let zoomRange = null;
     const PLOT_PAD = { l: 58, r: 20, t: 40, b: 46 };
     const MONO = '"IBM Plex Mono", ui-monospace, Consolas, monospace';
     const SANS = '"Inter", "Segoe UI", system-ui, sans-serif';
@@ -724,10 +850,10 @@
       const li = ANODE_KA1[a], lo = t ? ANODE_KA1[t] : li;
       document.getElementById("runLambda").textContent = t && t !== a ? `${a} → ${t} (${lo.toFixed(4)} Å)` : `Keep original (${li.toFixed(4)} Å)`;
       const sin = (lo / li) * Math.sin((15 * Math.PI) / 180);
-      let d2t = sin < 1 ? (2 * Math.asin(sin) * 180) / Math.PI - 30 : null;
+      let d2t = sin <= 1 ? (2 * Math.asin(sin) * 180) / Math.PI - 30 : null;
       if (d2t != null && Math.abs(d2t) < 5e-4) d2t = 0;  // show 0.000°, never −0.000°
       const shift = d2t == null ? "beyond 180°" : `${d2t > 0 ? "+" : d2t < 0 ? "−" : ""}${Math.abs(d2t).toFixed(3)}°`;
-      document.getElementById("wlTele").innerHTML = `λ_in = ${li.toFixed(5)} Å → λ_out = ${lo.toFixed(5)} Å · d-spacing preserved · Δ2θ(30°) = <em>${shift}</em>`;
+      document.getElementById("wlTele").innerHTML = `Nominal λ_in = ${li.toFixed(5)} Å → λ_out = ${lo.toFixed(5)} Å · d-spacing preserved · Δ2θ(30°) = <em>${shift}</em>${t && t!==a ? " · Nonuniform output. Use XRDML, XY, DAT or two-column ASC. RAW and Rigaku ASC require uniform spacing." : ""}`;
     }
     function realSources(st = currentState) { return (st && st.sources) || []; }
     function demoActive(st = currentState) { return !realSources(st).length && demoEnabled(); }
@@ -933,6 +1059,13 @@
 
     /* ================= UI plumbing ================= */
     function navTo(key) {
+      if(key==='top')key='convert';
+      document.body.dataset.view=key;
+      requestAnimationFrame(()=>drawPlot(currentPreview));
+      if(matchMedia('(max-width:960px)').matches){
+        document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===key));
+        window.scrollTo(0,0);return;
+      }
       document.querySelectorAll(".navlinks a").forEach(a => a.classList.toggle("active", a.dataset.nav === key));
       if (key === "top") { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
       const el = document.getElementById(`sec-${key}`);
@@ -1174,7 +1307,7 @@
           : `<button class="btn link strong" title="Convert only this scan" onclick='event.stopPropagation(); convertOne(${p})'>Convert</button>`;
 
         return `
-          <div class="lib-row ${isActive ? "active" : ""}" onclick='previewScan(${p})'>
+          <div class="lib-row ${isActive ? "active" : ""}" onclick='previewScan(${p}); if(innerWidth<=960)navTo("pattern")'>
             <span class="ftype ${isH5 ? "h5" : ""}">${escapeHtml(f.ext.replace(".", "").toUpperCase())}</span>
             <div style="min-width:0;">
               <div class="fname" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</div>
@@ -1232,6 +1365,13 @@
       `).join("");
     }
 
+    function saveRecord(){
+      const logs=currentState?.logs||[];
+      if(!logs.length)return showToast('No activity yet');
+      const url=URL.createObjectURL(new Blob([JSON.stringify({exported:new Date().toISOString(),activity:logs},null,2)],{type:'application/json'}));
+      const link=document.createElement('a');link.download='xrd-activity.json';link.href=url;link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),10000);
+    }
     function renderLogs(logs) {
       document.getElementById("logCountBadge").textContent = `(${logs.length})`;
       const box = document.getElementById("logList");
@@ -1300,7 +1440,7 @@
           syncFormFromConfig(res.state.config);
           showToast(target === "custom_output_dir" ? "Output folder: " + res.path : "Raw folder: " + res.path);
           if (target !== "custom_output_dir" && res.state.sources && res.state.sources.length) {
-            previewScan(res.state.sources[0].path);
+            previewScan(res.state.sources[0].path); if(document.body.dataset.view!=="convert") navTo("pattern");
           }
         }
       } catch (e) {
@@ -1430,6 +1570,10 @@
     }
 
     function showPreview(data) {
+      zoomRange=null;
+      document.getElementById('compareInfo').hidden=!data||!document.getElementById('compare').value;
+      document.getElementById('sampleBadge').textContent=data?.demo?'Demo data':data?'Local scan':'No scan';
+      document.getElementById('hoverReadout').textContent='Tap or hover to read 2θ, d and intensity';
       const title = document.getElementById("plotTitle");
       const meta = document.getElementById("plotMeta");
       if (data) {
@@ -1441,7 +1585,7 @@
         title.textContent = "No scan selected";
         meta.textContent = "No scan selected";
         meta.style.color = "";
-        document.getElementById("hoverReadout").textContent = "Hover the pattern for 2θ, d-spacing and relative intensity";
+        document.getElementById("hoverReadout").textContent = "Tap or hover to read 2θ, d and intensity";
       }
       drawPlot(data);
       renderQc(data);
@@ -1468,7 +1612,7 @@
       ["fwhm", "Avg. peak FWHM", "top 5 peaks"],
       ["zero", "Zero-shift offset", "vs certified standard"],
       ["drift", "Background drift", "low vs high 2θ baseline"],
-      ["phase", "ICDD phase match", "built-in line match"],
+      ["phase", "Phase candidate", "built-in line match"],
     ];
 
     function renderQc(data) {
@@ -1490,7 +1634,7 @@
       const peakRows = peaks.map((p, i) => `<tr><td>${String(i + 1).padStart(2, "0")}</td><td>${Number(p.two_theta).toFixed(3)}°</td><td>${Number(p.d_angstrom).toFixed(4)}</td><td>${Math.round((100 * p.counts) / maxY)}</td></tr>`).join("");
       const src = data ? viewSources().find(s => s.path === selectedSourcePath) : null;
       box.innerHTML = `
-        <div class="qc-top"><span class="eyebrow">Autonomous QC</span>${verdict}</div>
+        <div class="qc-top"><span class="eyebrow">Quality check</span>${verdict}</div>
         <div class="qc-scan">${data ? escapeHtml(src ? src.name : data.name) : "Select a scan in the library"}</div>
         <table class="qc-spec">${rows}</table>
         ${qc
@@ -1504,10 +1648,10 @@
     /* ================= Dark-room plot ================= */
     function plotFrame(canvas, data) {
       const rect = canvas.getBoundingClientRect();
-      const cssW = Math.max(320, Math.round(rect.width || 760));
+      const cssW = Math.max(240, Math.round(rect.width || 760));
       const cssH = Math.max(240, Math.round(rect.height || 360));
       const xs = (data && data.two_theta) || [];
-      const minX = xs.length ? xs[0] : 10, maxX = xs.length ? xs[xs.length - 1] : 80;
+      const [minX,maxX] = zoomRange || fullRange(data);
       const pw = cssW - PLOT_PAD.l - PLOT_PAD.r, ph = cssH - PLOT_PAD.t - PLOT_PAD.b;
       return { cssW, cssH, minX, maxX, pw, ph, toPxX: x => PLOT_PAD.l + ((x - minX) / (maxX - minX || 1)) * pw };
     }
@@ -1532,6 +1676,8 @@
         peak: "#e06a4f", peakInk: "#eba393", cross: "rgba(255, 255, 255, 0.3)",
         tipBg: "#f1f0eb", tipInk: "#141518", empty: "#7d828c",
       };
+      C.trace='#52d3bd'; C.peak=C.peakInk='#c2afff'; C.tick='#a7bccd';
+      if(canvas.closest('.paperPlot'))Object.assign(C,{grid:'#dfebed',axis:'#94a4b3',tick:'#385161',title:'#182e43',trace:'#00796e',peak:'#734aa3',peakInk:'#643b91',cross:'#547186'});
       const pad = PLOT_PAD;
       const xs = (data && data.two_theta) || [];
       const ys = (data && data.intensity) || [];
@@ -1555,7 +1701,7 @@
 
       // 2θ: major ticks every 10°, minor every 2°
       const span = maxX - minX;
-      const major = span > 30 ? 10 : 5, minor = span > 30 ? 2 : 1;
+      const major = niceTick(span/Math.max(3,pw/80)), minor=major/5;
       ctx.textAlign = "center";
       for (let t = Math.ceil(minX / minor) * minor; t <= maxX + 1e-9; t += minor) {
         const gx = Math.round(toPxX(t)) + 0.5;
@@ -1563,7 +1709,7 @@
         if (isMajor) { ctx.strokeStyle = C.grid; ctx.beginPath(); ctx.moveTo(gx, pad.t); ctx.lineTo(gx, pad.t + ph); ctx.stroke(); }
         ctx.strokeStyle = isMajor ? C.axis : C.minor;
         ctx.beginPath(); ctx.moveTo(gx, pad.t + ph); ctx.lineTo(gx, pad.t + ph + (isMajor ? 6 : 3)); ctx.stroke();
-        if (isMajor) ctx.fillText(`${Math.round(t)}°`, gx, pad.t + ph + 19);
+        if (isMajor) ctx.fillText(`${Number(t.toFixed(4))}°`, gx, pad.t + ph + 19);
       }
 
       // Axes
@@ -1580,7 +1726,7 @@
       ctx.save();
       ctx.translate(15, pad.t + ph / 2);
       ctx.rotate(-Math.PI / 2);
-      ctx.fillText("Intensity (a.u.)", 0, 0);
+      ctx.fillText("Relative intensity (%)", 0, 0);
       ctx.restore();
 
       if (empty) {
@@ -1589,11 +1735,12 @@
         ctx.textAlign = "center";
         ctx.fillStyle = "rgba(255, 255, 255, 0.32)";
         ctx.font = `12px ${MONO}`;
-        ctx.fillText("Select a scan from Scan library to inspect pattern", pad.l + pw / 2, pad.t + ph / 2);
+        ctx.fillText("Select a scan in Files", pad.l + pw / 2, pad.t + ph / 2);
         return;
       }
 
       const rel = y => (100 * y) / maxY;
+      ctx.save();ctx.beginPath();ctx.rect(pad.l,pad.t,pw,ph);ctx.clip();
       // Fill + trace
       const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + ph);
       grad.addColorStop(0, C.fillTop);
@@ -1615,6 +1762,8 @@
       }
       ctx.stroke();
 
+      drawComparison(ctx,data,F,toPxY,rel);
+      ctx.restore();
       // Top 5 peaks: vermilion diamond + 2θ (hkl) readout
       const peaks = (data.qc && data.qc.top_peaks) ? data.qc.top_peaks.slice(0, 5) : [];
       const phase = (phaseCandidate(data, data.qc.top_peaks || [], data.ka1 || KA1) || {}).phase;
@@ -1628,6 +1777,7 @@
       ctx.font = `10.5px ${MONO}`;
       ctx.textAlign = "center";
       for (const pk of [...peaks].sort((a, b) => b.counts - a.counts)) {
+        if(pk.two_theta < minX || pk.two_theta > maxX)continue;
         const px = toPxX(pk.two_theta);
         const dy = Math.max(pad.t - 8, toPxY(rel(pk.counts)) - 10);
         ctx.fillStyle = C.peak;
@@ -1670,7 +1820,7 @@
       }
     }
 
-    document.getElementById("xrdCanvas").addEventListener("mousemove", evt => {
+    function inspectPoint(evt) {
       if (!currentPreview || !currentPreview.two_theta.length) return;
       const canvas = evt.target;
       const F = plotFrame(canvas, currentPreview);
@@ -1685,12 +1835,95 @@
       const dVal = sinT > 1e-6 ? (currentPreview.ka1 / (2 * sinT)).toFixed(4) : "-";
       document.getElementById("hoverReadout").textContent =
         `2θ = ${tth.toFixed(3)}°   ·   d = ${dVal} Å   ·   I = ${((100 * cnt) / maxY).toFixed(1)} %  (${Math.round(cnt).toLocaleString("en-US")} counts)`;
+      if(compare.value){
+        const mapped=mapAngle(tth,currentPreview);
+        document.getElementById('hoverReadout').textContent+=' · '+compare.value+' 2θ '+(mapped===null?'outside range':mapped.toFixed(3)+'°');
+      }
       drawPlot(currentPreview, best);
-    });
-
-    document.getElementById("xrdCanvas").addEventListener("mouseleave", () => drawPlot(currentPreview, -1));
+    }
     window.addEventListener("resize", () => drawPlot(currentPreview, -1));
 
+    const chart=document.getElementById('xrdCanvas'), compare=document.getElementById('compare'), info=document.getElementById('compareInfo');
+    for(const [key,value] of Object.entries(ANODE_KA1))compare.add(new Option(key+' Kα1',key));
+    function niceTick(step){
+      const scale=10**Math.floor(Math.log10(step || 1));
+      return scale*([1,2,5,10].find(x=>x*scale>=step)||10);
+    }
+    function mapAngle(x,data){
+      const arg=ANODE_KA1[compare.value]/data.ka1*Math.sin(x*Math.PI/360);
+      return arg>=0 && arg<=1+1e-12 ? 360/Math.PI*Math.asin(Math.min(1,arg)) : null;
+    }
+    function fullRange(data){
+      const xs=data?.two_theta;
+      if(!xs?.length)return [10,80];
+      let lo=xs[0], hi=xs[xs.length-1];
+      if(compare.value){
+        for(const x of xs){const y=mapAngle(x,data);if(y!==null){lo=Math.min(lo,y);hi=Math.max(hi,y)}}
+      }
+      return [lo,hi>lo?hi:lo+1];
+    }
+    function drawComparison(ctx,data,F,toY,rel){
+      if(!compare.value)return;
+      let dropped=0;
+      ctx.beginPath();
+      data.two_theta.forEach((x,i)=>{
+        const y=mapAngle(x,data);
+        if(y===null){dropped++;return}
+        ctx.lineTo(F.toPxX(y),toY(rel(data.intensity[i])));
+      });
+      ctx.lineWidth=1.35;
+      ctx.strokeStyle=chart.closest('.paperPlot')?'#ae6000':'#f5c568';
+      ctx.stroke();
+      info.textContent='Overlay · '+compare.value+' Kα1 '+ANODE_KA1[compare.value].toFixed(5)+' Å · '+dropped+' preview points outside range · angles only, counts unchanged. Export settings are separate.';
+    }
+    function repaint(){info.hidden=!compare.value||!currentPreview;drawPlot(currentPreview)}
+    compare.onchange=()=>{zoomRange=null;repaint()};
+    document.getElementById('paperMode').onclick=e=>{
+      e.target.textContent=chart.closest('.plot-box').classList.toggle('paperPlot')?'Dark':'Light';repaint();
+    };
+    document.getElementById('expand').onclick=e=>{
+      e.target.textContent=document.body.classList.toggle('expanded')?'Close':'Expand';repaint();
+    };
+    addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('expanded'))document.getElementById('expand').click()});
+    function zoom(factor,center=.5,shift=0){
+      if(!currentPreview)return;
+      const [a,b]=fullRange(currentPreview),[l,r]=zoomRange||[a,b];
+      const width=Math.min(b-a,Math.max((b-a)/100,(r-l)*factor));
+      const start=Math.max(a,Math.min(b-width,l+(r-l-width)*center+shift*(r-l)));
+      zoomRange=[start,start+width];repaint();
+    }
+    document.getElementById('plus').onclick=()=>zoom(.5);
+    document.getElementById('minus').onclick=()=>zoom(2);
+    document.getElementById('resetView').onclick=()=>{zoomRange=null;repaint()};
+    const fingers=new Map();
+    const spacing=()=>Math.abs([...fingers.values()][0]-[...fingers.values()][1]);
+    chart.onpointerdown=e=>{chart.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e.clientX);if(fingers.size===1)inspectPoint(e)};
+    chart.onpointermove=e=>{
+      const prev=fingers.get(e.pointerId), before=spacing();
+      if(prev!==undefined)fingers.set(e.pointerId,e.clientX);
+      if(fingers.size===2){
+        const after=spacing(),center=([...fingers.values()].reduce((a,b)=>a+b)/2-chart.getBoundingClientRect().left-PLOT_PAD.l)/plotFrame(chart,currentPreview).pw;
+        if(before>8&&after>8)zoom(before/after,center);
+      }else if(prev!==undefined&&zoomRange)zoom(1,.5,(prev-e.clientX)/plotFrame(chart,currentPreview).pw);
+      else inspectPoint(e);
+    };
+    chart.onpointerup=chart.onpointercancel=chart.onlostpointercapture=e=>fingers.delete(e.pointerId);
+    new ResizeObserver(()=>repaint()).observe(chart);
+    document.getElementById('sec-results').querySelector('h2').textContent='Results & records';
+    const qc=document.getElementById('qcBox'),desk=document.querySelector('.pattern-grid');
+    function dockQC(){
+      if(innerWidth<=960)document.getElementById('sec-results').after(qc);
+      else desk.append(qc);
+    }
+    dockQC();addEventListener('resize',dockQC);
+
+    if(demoEnabled()){
+      document.getElementById('kpiTotal').textContent=demoSources().length;
+      document.getElementById('kpiReady').textContent=demoSources().filter(s=>s.ready).length;
+      document.getElementById('kpiReadyPct').textContent=Math.round(100*demoSources().filter(s=>s.ready).length/demoSources().length)+'%';
+      document.getElementById('kpiPending').textContent=demoSources().filter(s=>!s.ready).length;
+      document.getElementById('demoTag').hidden=false;
+    }
     // First paint: show the built-in demo at once, before the bridge (or Pyodide) answers.
     renderFiles();
     updateRunSummary();
@@ -1698,7 +1931,9 @@
     if (document.fonts) document.fonts.ready.then(() => drawPlot(currentPreview, -1));
 
     if (window.browserBridge) window.browserBridge.configure();
-    else setInterval(refreshState, 3000);
+    else document.getElementById('directFiles').hidden=true;
+    document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav==='convert'));
+    if(!window.browserBridge) setInterval(refreshState, 3000);
     refreshState();
   </script>
   <script>
