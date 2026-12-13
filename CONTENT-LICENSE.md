@@ -1,6 +1,6 @@
 # Content licence (CC BY 4.0)
 
-© 2026 jie.
+© 2026 J. Liu.
 
 The **code** in this repository is licensed under the [MIT License](LICENSE).
 
